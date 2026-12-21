@@ -1,0 +1,5 @@
+node_modules/
+reels/*/out/
+reels/*/audio/mix*.wav
+reels/*/sfx-pack/*.wav
+reels/*/review/*.png

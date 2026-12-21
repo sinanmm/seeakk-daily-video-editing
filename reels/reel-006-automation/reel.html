@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEEAKK Reel 006 · Automation + AI assistant</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.otf); font-weight: 600; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Bold.otf); font-weight: 700; }
+@font-face { font-family: Inter; src: url(fonts/Inter-ExtraBold.otf); font-weight: 800; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Black.otf); font-weight: 900; }
+@font-face { font-family: SerifI; src: url(fonts/LiberationSerif-Italic.ttf); }
+:root { --o: #007232; --o2: #4CB424; --ink: #0E0F12; --g: #6B7280; --bg: #FAFAF7; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: Inter, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#frame { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+#bgc { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.scene { position: absolute; inset: 0; opacity: 0; display: none; will-change: transform, opacity, filter; }
+.abs { position: absolute; }
+.soft { outline: 1px solid transparent; backface-visibility: hidden; }
+.bracket { position: absolute; width: 86px; height: 86px; border: 0 solid var(--o); }
+.pill { display: inline-flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px; font: 800 38px Inter; white-space: nowrap; }
+.pill.f { background: var(--o); color: #fff; box-shadow: 0 14px 34px rgba(0,114,50,.28); }
+.pill.o { background: #fff; color: var(--ink); border: 4px solid var(--ink); }
+.card { position: absolute; background: #fff; border-radius: 44px; box-shadow: 0 50px 100px rgba(14,15,18,.14), 0 12px 30px rgba(14,15,18,.08); }
+.lbl { font: 700 26px Inter; letter-spacing: .22em; color: var(--g); text-transform: uppercase; }
+.note { left: 0; width: 1080px; text-align: center; font: 600 24px Inter; color: #9A9EA6; letter-spacing: .04em; }
+.av { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 800 40px Inter; color: #fff; flex-shrink: 0; }
+.row { display: flex; align-items: center; gap: 26px; }
+.hex { position: absolute; width: 170px; height: 188px; }
+.node { position: absolute; left: 300px; width: 680px; height: 150px; padding: 26px 34px; border-radius: 34px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); }
+.node .t { font: 900 44px Inter; letter-spacing: -.02em; } .node .s { font: 600 28px Inter; color: var(--g); margin-top: 8px; }
+.col { position: absolute; top: 300px; width: 440px; height: 330px; border-radius: 36px; border: 4px dashed #D3D5CC; }
+.col .h { position: absolute; left: 26px; top: 22px; display: flex; align-items: center; gap: 16px; font: 900 40px Inter; }
+.panel { position: absolute; left: 90px; top: 230px; width: 900px; height: 1080px; border-radius: 48px; background: #fff; box-shadow: 0 50px 100px rgba(14,15,18,.14); overflow: hidden; }
+.ph { height: 140px; background: #F1F2EE; display: flex; align-items: center; gap: 22px; padding: 0 38px; }
+.bub { position: absolute; max-width: 700px; padding: 26px 32px; border-radius: 34px; font: 700 36px/1.32 Inter; }
+.bub.u { right: 38px; background: var(--o); color: #fff; border-bottom-right-radius: 10px; }
+.bub.a { left: 38px; background: #F1F2EE; color: var(--ink); border-bottom-left-radius: 10px; }
+.stat { position: absolute; top: 300px; width: 250px; height: 190px; border-radius: 30px; background: #F6F7F3; padding: 24px 26px; }
+.stat b { display: block; font: 900 84px/1 Inter; letter-spacing: -.03em; color: var(--o); } .stat span { font: 700 26px Inter; color: var(--g); }
+.act { position: absolute; left: 40px; width: 820px; height: 92px; display: flex; align-items: center; gap: 22px; font: 700 32px Inter; border-bottom: 3px solid #EEEFEA; }
+.act i { font-style: normal; font: 800 28px Inter; color: var(--o); width: 110px; }
+#cap { position: absolute; left: 60px; right: 60px; top: 1420px; height: 230px; display: flex; align-items: center; justify-content: center; text-align: center; }
+#cap .line { font: 900 64px/1.22 Inter; padding: 18px 36px; border-radius: 30px; letter-spacing: -.02em; color: var(--ink); }
+#cap .w { display: inline-block; margin: 0 .12em; will-change: transform, opacity, filter; }
+#cap .hi { color: var(--o); font-family: SerifI; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <canvas id="bgc" width="540" height="960"></canvas>
+
+  <!-- S1 hook: 11:47 PM -> Meta lead -> team asleep -> SEEAKK awake -->
+  <div class="scene" id="s1">
+    <div class="abs soft" id="clock" style="left:0;width:1080px;top:470px;text-align:center;font:900 230px/1 Inter;letter-spacing:-.05em;white-space:nowrap">11:47<span style="font-size:.42em;letter-spacing:0;margin-left:.2em">PM</span></div>
+    <svg class="abs" id="moon" style="left:830px;top:360px" width="120" height="120" viewBox="-60 -60 120 120"><path d="M18 -46 A48 48 0 1 0 46 22 A38 38 0 1 1 18 -46Z" fill="#0E0F12"/></svg>
+    <div class="abs" id="vf1"></div>
+    <div class="card soft" id="form" style="left:160px;top:560px;width:760px;height:360px;padding:42px 44px">
+      <div class="row" style="justify-content:space-between"><div class="pill o" style="font-size:28px;padding:10px 22px;border-width:3px">Meta lead ad</div><div style="font:700 28px Inter;color:#9A9EA6">Submitted 11:47 PM</div></div>
+      <div class="row" style="margin-top:40px"><div class="av" style="background:#E8F3EC"><svg width="56" height="56" viewBox="0 0 86 96"><circle cx="43" cy="26" r="22" fill="#007232"/><path d="M4 96 C4 60 22 52 43 52 C64 52 82 60 82 96Z" fill="#007232"/></svg></div>
+        <div><div style="font:900 58px Inter;letter-spacing:-.02em">New lead</div><div style="font:600 32px Inter;color:#6B7280;margin-top:6px">Priya · Interiors enquiry</div></div></div>
+    </div>
+    <div class="abs" id="team" style="left:0;top:980px;width:1080px;height:200px"></div>
+    <div class="card soft" id="badge" style="left:310px;top:1170px;width:460px;height:150px;border-radius:75px;display:grid;place-items:center"><img src="assets/logo.png" style="width:330px;display:block"></div>
+    <svg class="abs" id="radar" style="left:0;top:0;overflow:visible" width="1080" height="1920"></svg>
+  </div>
+
+  <!-- S2 automatic pipeline -->
+  <div class="scene" id="s2">
+    <div class="abs pill o soft" id="autoP" style="left:0;top:230px;font-size:34px;border-width:3px">⚡ Automatic</div>
+    <svg class="abs" id="pipe" style="left:0;top:0;overflow:visible" width="1080" height="1920"><path id="pipeP" d="M185 420 L185 1110" fill="none" stroke="#007232" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 22"/></svg>
+    <div class="abs" id="tok" style="left:163px;top:398px;width:44px;height:44px;border-radius:50%;background:#4CB424;box-shadow:0 0 0 12px rgba(76,180,36,.25),0 0 40px #4CB424"></div>
+    <div id="nodes"></div>
+    <div class="abs note" style="top:1290px">Concept illustration</div>
+  </div>
+
+  <!-- S3 untouched -> reassigned -->
+  <div class="scene" id="s3">
+    <div class="col" style="left:80px"><div class="h"><div class="av" style="width:70px;height:70px;font-size:30px;background:#007232">R</div>Rahul</div></div>
+    <div class="col" style="left:560px"><div class="h"><div class="av" style="width:70px;height:70px;font-size:30px;background:#0E0F12">A</div>Anu</div></div>
+    <div class="card soft" id="lc" style="left:110px;top:430px;width:380px;height:170px;border-radius:30px;padding:26px 28px">
+      <div style="font:900 40px Inter">Priya</div><div style="font:600 26px Inter;color:#6B7280;margin-top:6px">Interiors enquiry</div>
+      <div id="lcTag" style="margin-top:14px;font:800 22px Inter;letter-spacing:.12em;color:#9A9EA6">UNTOUCHED</div>
+    </div>
+    <svg class="abs" id="timer" style="left:330px;top:680px" width="420" height="420" viewBox="-210 -210 420 420">
+      <circle r="170" fill="#fff" stroke="#E7E7E2" stroke-width="22"/>
+      <circle id="tArc" r="170" fill="none" stroke="#0E0F12" stroke-width="22" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="1068" stroke-dashoffset="0"/>
+      <text id="tTxt" y="22" text-anchor="middle" style="font:900 86px Inter;letter-spacing:-2px">30:00</text>
+      <text id="tSub" y="80" text-anchor="middle" style="font:700 22px Inter;letter-spacing:4px;fill:#6B7280">UNTOUCHED</text>
+      <path id="tTick" d="M-60 -6 L-14 40 L66 -48" fill="none" stroke="#007232" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+    </svg>
+    <div class="abs lbl" id="limitL" style="left:0;width:1080px;top:1120px;text-align:center">Time limit you set</div>
+    <div class="abs pill f soft" id="reP" style="left:0;top:1170px">Reassigned to Anu</div>
+    <div class="abs" id="nw" style="left:0;width:1080px;top:1110px;text-align:center;font:900 104px/1 Inter;letter-spacing:-.04em">No lead <span style="font:400 1.2em SerifI;color:#007232">waits.</span></div>
+    <svg class="abs" id="nwU" style="left:500px;top:1215px;overflow:visible" width="340" height="40"><path id="nwUP" d="M6 24 C 100 10 220 8 334 18" fill="none" stroke="#4CB424" stroke-width="11" stroke-linecap="round"/></svg>
+  </div>
+
+  <!-- S4 AI assistant -->
+  <div class="scene" id="s4">
+    <div class="panel soft" id="aiP">
+      <div class="ph"><svg width="86" height="86" viewBox="-43 -43 86 86"><defs><radialGradient id="og" cx="35%" cy="30%"><stop offset="0" stop-color="#B9F28F"/><stop offset=".55" stop-color="#4CB424"/><stop offset="1" stop-color="#007232"/></radialGradient></defs><circle r="40" fill="url(#og)"/><path id="spark" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5Z" fill="#fff"/></svg>
+        <div><div style="font:900 44px Inter">SEEAKK AI assistant</div><div style="font:600 26px Inter;color:#6B7280">Ask. Or just say it.</div></div></div>
+      <div class="abs" id="orbBig" style="left:300px;top:330px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C9F7A6,#4CB424 55%,#007232);box-shadow:0 0 120px rgba(76,180,36,.55)"><svg class="abs" style="left:90px;top:90px" width="120" height="120" viewBox="-60 -60 120 120"><path id="sparkB" d="M0 -48 L12 -12 L48 0 L12 12 L0 48 L-12 12 L-48 0 L-12 -12Z" fill="#fff"/></svg></div>
+      <div class="abs" id="orbTxt" style="left:0;width:900px;top:680px;text-align:center;font:900 64px Inter;letter-spacing:-.02em">Built <span style="font:400 1.2em SerifI;color:#007232">in.</span></div>
+      <div class="bub u" id="q1" style="top:190px"><span id="q1t"></span></div>
+      <div class="bub a" id="a1" style="top:330px"><span id="a1t"></span></div>
+      <div class="bub u" id="q2" style="top:560px"><span id="q2t"></span></div>
+      <div class="bub a" id="a2" style="top:700px"><svg width="40" height="40" viewBox="-20 -20 40 40" style="vertical-align:-7px;margin-right:10px"><circle r="19" fill="#007232"/><path id="a2k" d="M-9 1 L-3 8 L10 -7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="a2t"></span></div>
+      <div class="abs" id="mic" style="left:370px;top:900px;width:160px;height:160px;border-radius:50%;background:#007232;display:grid;place-items:center;box-shadow:0 20px 40px rgba(0,114,50,.3)">
+        <svg width="70" height="90" viewBox="0 0 70 90"><rect x="20" y="4" width="30" height="52" rx="15" fill="#fff"/><path d="M8 42 a27 27 0 0 0 54 0 M35 70 v14 M20 86 h30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>
+      <div class="abs" id="wave" style="left:110px;top:950px;width:680px;height:60px;display:flex;align-items:center;justify-content:space-between"></div>
+    </div>
+    <div class="abs note" style="top:1330px">Concept illustration</div>
+  </div>
+
+  <!-- S5 manager report -->
+  <div class="scene" id="s5">
+    <div class="panel soft" id="mP">
+      <div class="ph"><div class="av" style="width:80px;height:80px;font-size:34px;background:#0E0F12">M</div><div><div style="font:900 44px Inter">Manager</div><div style="font:600 26px Inter;color:#6B7280">asks the AI assistant</div></div>
+        <div class="abs pill o" id="chip" style="right:34px;top:38px;font-size:28px;padding:10px 24px;border-width:3px"><span id="chipT">Today</span> ▾</div></div>
+      <div class="abs" id="oneQ" style="left:0;width:900px;top:300px;text-align:center"><div style="font:900 340px/1 Inter;color:#007232;letter-spacing:-.04em">1</div><div style="font:400 92px SerifI;margin-top:-10px">question.</div></div>
+      <div class="bub u" id="mq" style="top:180px"><span id="mqt"></span></div>
+      <div class="stat soft" id="st0" style="left:40px"><b id="v0">0</b><span>Calls logged</span></div>
+      <div class="stat soft" id="st1" style="left:325px"><b id="v1">0</b><span>Leads updated</span></div>
+      <div class="stat soft" id="st2" style="left:610px"><b id="v2">0</b><span>Follow-ups done</span></div>
+      <div class="abs lbl" id="illus" style="left:40px;top:510px;font-size:22px">Illustrative numbers</div>
+      <div id="acts"></div>
+    </div>
+    <div class="abs note" style="top:1330px">Concept illustration · sample names</div>
+  </div>
+
+  <!-- S6 logo + tagline + DM DEMO -->
+  <div class="scene" id="s6">
+    <div class="abs" id="logoWrap" style="left:0;width:1080px;top:560px;height:240px;overflow:hidden"><img id="logoImg" src="assets/logo.png" style="display:block;width:680px;margin:0 auto"></div>
+    <div class="abs" id="tg1" style="left:0;width:1080px;top:880px;text-align:center;font:800 64px Inter;letter-spacing:-.025em;color:#5B606B">From Sales Targets</div>
+    <div class="abs" id="tg2" style="left:0;width:1080px;top:965px;text-align:center;font:800 64px Inter;letter-spacing:-.025em">to Sales <span id="exe" style="color:#007232;font-family:SerifI;font-weight:400;font-size:1.15em">Execution.</span></div>
+    <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><path id="underP" fill="none" stroke="#4CB424" stroke-width="10" stroke-linecap="round"/></svg>
+    <div class="abs pill f soft" id="dm" style="left:0;top:1180px;font-size:58px;padding:24px 52px">DM “DEMO”</div>
+    <svg class="abs" id="cursor" style="left:0;top:0" width="70" height="90" viewBox="0 0 70 90"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#fff" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="scene" id="cv">
+    <div class="abs" style="left:0;width:1080px;top:290px;text-align:center;font:900 200px/1 Inter;letter-spacing:-.05em">11:47<span style="font-size:.42em;letter-spacing:0;margin-left:.2em">PM</span></div>
+    <div class="abs" style="left:0;width:1080px;top:520px;text-align:center;font:900 76px/1.15 Inter;letter-spacing:-.03em">Your team is asleep.<br><span style="font:400 1.25em SerifI;color:#007232">SEEAKK isn't.</span></div>
+    <div class="abs" style="left:110px;top:800px;width:860px"><div class="row" style="margin-bottom:26px"><svg width="110" height="122" viewBox="-85 -94 170 188"><path d="M0 -88 L76 -44 L76 44 L0 88 L-76 44 L-76 -44Z" fill="#007232" stroke="#0E0F12" stroke-width="6" stroke-linejoin="round"/>ICON_imp</svg><div style="font:900 52px Inter;letter-spacing:-.02em">Leads imported</div></div><div class="row" style="margin-bottom:26px"><svg width="110" height="122" viewBox="-85 -94 170 188"><path d="M0 -88 L76 -44 L76 44 L0 88 L-76 44 L-76 -44Z" fill="#007232" stroke="#0E0F12" stroke-width="6" stroke-linejoin="round"/>ICON_usr</svg><div style="font:900 52px Inter;letter-spacing:-.02em">Auto-assigned</div></div><div class="row" style="margin-bottom:26px"><svg width="110" height="122" viewBox="-85 -94 170 188"><path d="M0 -88 L76 -44 L76 44 L0 88 L-76 44 L-76 -44Z" fill="#007232" stroke="#0E0F12" stroke-width="6" stroke-linejoin="round"/>ICON_cal</svg><div style="font:900 52px Inter;letter-spacing:-.02em">Follow-ups created</div></div></div>
+    <div class="abs pill f" style="left:50%;transform:translateX(-50%);top:1250px;font-size:44px" id="cvAI">+ an AI assistant that reports</div>
+    <div class="card" style="left:330px;top:1450px;width:420px;height:140px;border-radius:70px;display:grid;place-items:center"><img src="assets/logo.png" style="width:310px;display:block"></div>
+  </div>
+
+  <div id="cap"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eo = (k) => 1 - Math.pow(1 - k, 3), e5 = (k) => 1 - Math.pow(1 - k, 5), eio = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eioq = (k) => k < .5 ? 16 * k ** 5 : 1 - Math.pow(-2 * k + 2, 5) / 2;
+const spring = (k, z = .5, f = 2) => k <= 0 ? 0 : k >= 3 ? 1 : 1 - Math.exp(-6 * z * k) * Math.cos(f * Math.PI * k);
+const sp = (t, at, dur = .65) => spring(Math.max(0, t - at) / dur);
+function sty(el, o) { if (typeof el === 'string') el = $(el); for (const k in o) el.style[k] = o[k]; }
+let TL, B, CAPS;
+
+function scene(id, t, a, b, din = .42, dout = .38) {
+  const el = $(id);
+  if (t < a - .02 || t > b + .02) { el.style.display = 'none'; return 0; }
+  const i = eioq(seg(t, a - .02, a + din)), o = eioq(seg(t, b - dout, b + .02));
+  const x = (1 - i) * 900 - o * 900, v = Math.min(i, 1 - o), sm = Math.abs((1 - i) * i * 4 + o * (1 - o) * 4);
+  el.style.display = 'block'; el.style.opacity = clamp(v * 1.6);
+  el.style.transform = `translateX(${x}px) scaleX(${1 + sm * .12})`; el.style.filter = sm > .02 ? `blur(${sm * 12}px)` : 'none';
+  return 1;
+}
+const brackets = () => [['left', 'top'], ['right', 'top'], ['left', 'bottom'], ['right', 'bottom']].map(([a, b]) =>
+  `<div class="bracket" style="${a}:0;${b}:0;border-${a}-width:9px;border-${b}-width:9px;border-${b}-${a}-radius:26px"></div>`).join('');
+function setVF(id, x, y, w, h) { const el = $(id); sty(el, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); if (!el.innerHTML) el.innerHTML = brackets(); }
+const draw = (p, k, len) => { p.style.strokeDasharray = len; p.style.strokeDashoffset = len * (1 - clamp(k)); };
+const pop = (el, k, from = .5) => sty(el, { opacity: clamp(k * 1.5), transform: `scale(${lerp(from, 1, k)})` });
+const center = (id, top) => { const el = $(id); el.style.top = top + 'px'; el.style.left = (540 - el.offsetWidth / 2) + 'px'; };
+const typed = (el, text, t, a, cps = 26) => { const n = clamp((t - a) * cps / Math.max(1, text.length)) * text.length; el.textContent = text.slice(0, Math.floor(n)); };
+
+const bg = $('bgc').getContext('2d');
+function drawBG(t) {
+  bg.fillStyle = '#FAFAF7'; bg.fillRect(0, 0, 540, 960);
+  const rings = [[70, 60, 210, .0], [520, 880, 250, 1.4], [480, 120, 150, 2.6], [40, 820, 170, 3.3]];
+  bg.save(); bg.filter = 'blur(10px)';
+  rings.forEach(([x, y, r, ph], i) => { const a = t * .25 + ph; bg.strokeStyle = `rgba(0,114,50,${.08 + .03 * Math.sin(t + i)})`; bg.lineWidth = 34;
+    bg.beginPath(); bg.arc(x + 14 * Math.sin(t * .3 + i), y + 10 * Math.cos(t * .27 + i), r, a, a + Math.PI * 1.15); bg.stroke(); });
+  bg.restore();
+}
+
+let capIdx = -1;
+function buildCap(i) {
+  const box = $('cap'); box.innerHTML = ''; const c = CAPS[i]; if (!c) return;
+  const line = document.createElement('div'); line.className = 'line';
+  c.words = c.t.split(/\s+/).map((w) => { const s = document.createElement('span'); const hi = w.startsWith('*'); s.className = 'w' + (hi ? ' hi' : ''); s.textContent = w.replace('*', ''); line.appendChild(s); return s; });
+  box.appendChild(line);
+}
+function drawCap(t) {
+  const hide = t >= B.logo - .05 && t < B.cta - .05;
+  const i = hide ? -1 : CAPS.findIndex((c) => t >= c.s - .04 && t < c.e); if (i !== capIdx) { capIdx = i; buildCap(i); }
+  if (i < 0) return; const c = CAPS[i], n = c.words.length, span = Math.min(c.e - c.s, .2 + n * .17), out = 1 - seg(t, c.e - .1, c.e);
+  const plate = (t >= B.ai && t < B.logo) || (t >= B.reassign && t < B.ai), ln = $('cap').firstChild;
+  if (ln) { ln.style.background = plate ? 'rgba(250,250,247,.95)' : 'transparent'; ln.style.boxShadow = plate ? '0 18px 44px rgba(0,0,0,.12)' : 'none'; }
+  c.words.forEach((w, j) => { const at = c.s + j / Math.max(1, n) * span * .7, k = sp(t, at, .5), b = 1 - eo(seg(t, at, at + .25));
+    w.style.opacity = clamp(k * 1.5) * out; w.style.transform = `translateY(${(1 - k) * 26}px)`; w.style.filter = b > .01 ? `blur(${b * 12}px)` : 'none'; });
+}
+
+const personSVG = (c) => `<svg width="86" height="96" viewBox="0 0 86 96"><circle cx="43" cy="26" r="22" fill="${c}"/><path d="M4 96 C4 60 22 52 43 52 C64 52 82 60 82 96Z" fill="${c}"/></svg>`;
+const ICON = {
+  imp: '<path d="M0 -28 V10 M-16 -6 L0 10 L16 -6 M-26 18 H26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
+  usr: '<circle cy="-12" r="13" fill="#fff"/><path d="M-26 28 C-26 6 -12 2 0 2 C12 2 26 6 26 28Z" fill="#fff"/>',
+  cal: '<rect x="-26" y="-22" width="52" height="48" rx="8" fill="none" stroke="#fff" stroke-width="7"/><path d="M-26 -8 H26 M-12 -30 V-16 M12 -30 V-16" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
+};
+const NODES = [['imp', 'Lead imported', 'Meta lead ad → SEEAKK', 'import'], ['usr', 'Assigned to Rahul', 'Automatically, as leads arrive', 'assign'], ['cal', 'Follow-up created', 'Tomorrow · 9:30 AM', 'fu']];
+const NY = [330, 640, 950];
+const ACTS = [['9:02', 'Called Priya · Interiors'], ['9:40', 'Moved Arun to Site visit'], ['11:15', 'Follow-up done · Meera'], ['2:30', 'Added a new lead · Vivek']];
+function buildStatic() {
+  $('team').innerHTML = [0, 1, 2].map((i) => `<div class="pp abs" style="left:${350 + i * 140}px;top:20px">${personSVG('#9A9EA6')}<div class="zz abs" style="left:60px;top:-40px;font:900 40px Inter;color:#9A9EA6">z</div></div>`).join('');
+  $('nodes').innerHTML = NODES.map(([ic, t, s], i) => `<svg class="hex soft" id="hx${i}" style="left:100px;top:${NY[i] - 4}px" viewBox="-85 -94 170 188"><path d="M0 -88 L76 -44 L76 44 L0 88 L-76 44 L-76 -44Z" fill="#007232" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/>${ICON[ic]}</svg>
+    <div class="node soft" id="nd${i}" style="top:${NY[i] + 18}px"><div class="t">${t}</div><div class="s">${s}</div></div>`).join('');
+  $('wave').innerHTML = Array.from({ length: 34 }).map((_, i) => `<i style="display:block;width:10px;border-radius:5px;background:#4CB424;height:10px" data-i="${i}"></i>`).join('');
+  $('acts').innerHTML = ACTS.map(([a, b], i) => `<div class="act soft" id="ac${i}" style="top:${560 + i * 100}px"><i>${a}</i>${b}</div>`).join('');
+  setVF('vf1', 120, 520, 840, 440);
+}
+
+function render(t) {
+  drawBG(t);
+  // S1 hook
+  if (scene('s1', t, -1, B.import, .1, .38)) {
+    const g = e5(seg(t, 0, .85)), up = eio(seg(t, B.form - .5, B.form));
+    sty('clock', { transform: `translateY(${-up * 300}px) scale(${lerp(2.0, 1, g) * lerp(1, .48, up)})`, filter: g < .99 ? `blur(${(1 - g) * 14}px)` : 'none', opacity: clamp(.6 + g * 3) });
+    const m = sp(t, .55, .6); sty('moon', { opacity: clamp(m * 1.5) * (1 - up), transform: `scale(${lerp(.3, 1, m)}) rotate(${(1 - m) * -40}deg)` });
+    const c = sp(t, B.form, .65), sh = eio(seg(t, B.asleep - .3, B.asleep + .2));
+    sty('form', { opacity: clamp(c * 1.5), transform: `translateY(${(1 - c) * 120 - sh * 120}px) scale(${lerp(.6, 1, c) * lerp(1, .86, sh)})` });
+    pop($('vf1'), sp(t, B.form + .2, .55) * (1 - sh), 1.35);
+    [...$('team').children].forEach((d, i) => { const k = sp(t, B.asleep + i * .1, .5), aw = seg(t, B.isnt, B.isnt + .4);
+      d.style.opacity = clamp(k * 1.4) * (1 - .55 * aw); d.style.transform = `translateY(${(1 - k) * 50}px)`;
+      const z = d.querySelector('.zz'); z.style.transform = `translate(${Math.sin(t * 2 + i) * 8}px, ${-((t * 30 + i * 12) % 40)}px)`; z.style.opacity = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); });
+    pop($('badge'), sp(t, B.isnt, .6), .4);
+    const r = $('radar'); r.innerHTML = t > B.isnt ? [0, 1, 2].map((i) => { const ph = ((t - B.isnt) / 1.4 + i / 3) % 1; return `<ellipse cx="540" cy="1245" rx="${230 + ph * 260}" ry="${75 + ph * 110}" fill="none" stroke="#4CB424" stroke-width="${6 * (1 - ph)}" opacity="${(1 - ph) * .8}"/>`; }).join('') : '';
+  }
+  // S2 pipeline
+  if (scene('s2', t, B.import, B.reassign)) {
+    center('autoP', 230); pop($('autoP'), sp(t, B.import + .05, .5), .5);
+    const at = [B.imp, B.assign, B.fu];
+    $('pipeP').style.strokeDasharray = '4 22';
+    $('pipeP').style.strokeDashoffset = -t * 60; $('pipeP').style.opacity = seg(t, B.imp, B.imp + .3);
+    const ty = t < B.assign ? lerp(398, 398, 0) : t < B.fu ? lerp(398, 708, eio(seg(t, B.assign - .45, B.assign))) : lerp(708, 1018, eio(seg(t, B.fu - .45, B.fu)));
+    sty('tok', { top: ty + 'px', opacity: seg(t, B.imp, B.imp + .3) });
+    NODES.forEach((_, i) => { const k = sp(t, at[i], .55); sty('hx' + i, { opacity: clamp(k * 1.5), transform: `scale(${lerp(.3, 1, k)}) rotate(${(1 - k) * 30}deg)` });
+      const n = sp(t, at[i] + .12, .55); sty('nd' + i, { opacity: clamp(n * 1.5), transform: `translateX(${(1 - n) * 120}px)` }); });
+  }
+  // S3 reassign
+  if (scene('s3', t, B.reassign, B.ai)) {
+    const tk = seg(t, B.reassign + .3, B.next - .25), done = t >= B.next;
+    $('tArc').style.strokeDashoffset = 1068 * tk; $('tArc').style.stroke = done ? '#007232' : '#0E0F12';
+    const left = Math.round((1 - tk) * 1800); $('tTxt').textContent = done ? '' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    $('tTick').style.opacity = done ? 1 : 0; $('tSub').style.opacity = done ? 0 : 1; draw($('tTick'), seg(t, B.next, B.next + .3), 220);
+    sty('timer', { transform: `scale(${1 + (t > B.next - .4 && t < B.next ? .03 * Math.sin(t * 60) : 0)})` });
+    const mv = eioq(seg(t, B.next - .1, B.next + .35)), sm = mv * (1 - mv) * 4;
+    sty('lc', { left: lerp(110, 590, mv) + 'px', top: (430 - Math.sin(mv * Math.PI) * 80) + 'px', transform: `rotate(${Math.sin(mv * Math.PI) * 6}deg) scaleX(${1 + sm * .15})`, filter: sm > .02 ? `blur(${sm * 8}px)` : 'none' });
+    $('lcTag').textContent = done ? 'REASSIGNED' : 'UNTOUCHED'; $('lcTag').style.color = done ? '#007232' : '#9A9EA6';
+    sty('limitL', { opacity: seg(t, B.reassign + .4, B.reassign + .8) * (1 - seg(t, B.next - .2, B.next)) });
+    center('reP', 1150); const rp = sp(t, B.next + .2, .5) * (1 - seg(t, B.nowait - .25, B.nowait)); pop($('reP'), rp, .4);
+    const n = e5(seg(t, B.nowait, B.nowait + .7)); sty('nw', { opacity: clamp(n * 3), transform: `scale(${lerp(2.0, 1, n)})`, filter: n < .98 ? `blur(${(1 - n) * 14}px)` : 'none' });
+    draw($('nwUP'), eio(seg(t, B.nowait + .5, B.nowait + .95)), 360);
+  }
+  // S4 AI assistant
+  if (scene('s4', t, B.ai, B.mgr)) {
+    const p = sp(t, B.ai, .7); sty('aiP', { transform: `translateY(${(1 - p) * 100}px) scale(${lerp(.88, 1, p)})` });
+    $('spark').setAttribute('transform', `rotate(${t * 90}) scale(${.8 + .25 * Math.sin(t * 6)})`); $('sparkB').setAttribute('transform', `rotate(${t * 70}) scale(${.85 + .2 * Math.sin(t * 5)})`);
+    const ob = sp(t, B.ai + .35, .6) * (1 - eio(seg(t, B.ask - .35, B.ask))); sty('orbBig', { opacity: clamp(ob * 1.4), transform: `scale(${lerp(.3, 1, ob) * (1 + .05 * Math.sin(t * 7))})` });
+    const otx = sp(t, B.ai + 1.4, .5) * (1 - eio(seg(t, B.ask - .35, B.ask))); sty('orbTxt', { opacity: clamp(otx * 1.4), transform: `translateY(${(1 - otx) * 30}px)` });
+    const q1 = 'How do I set a team target?', a1 = 'Open Targets and create a new target cycle. Want me to open it?';
+    sty('q1', { opacity: seg(t, B.ask, B.ask + .15) }); typed($('q1t'), q1, t, B.ask, 30);
+    sty('a1', { opacity: seg(t, B.ask + 1.1, B.ask + 1.25) }); typed($('a1t'), a1, t, B.ask + 1.1, 55);
+    const listen = t >= B.voice && t < B.does;
+    pop($('mic'), sp(t, B.voice - .2, .5), .5); sty('mic', { boxShadow: listen ? `0 0 0 ${14 + 10 * Math.sin(t * 9)}px rgba(76,180,36,.25), 0 20px 40px rgba(0,114,50,.3)` : '0 20px 40px rgba(0,114,50,.3)' });
+    [...$('wave').children].forEach((b, i) => { const d = Math.abs(i - 16.5); b.style.height = (listen ? 10 + 46 * Math.abs(Math.sin(t * 11 + i * .7)) * Math.max(0, 1 - d / 18) : 10) + 'px'; b.style.opacity = d < 4.5 ? 0 : seg(t, B.voice - .2, B.voice + .1); });
+    const q2 = '“Add a follow-up for Priya tomorrow at 10.”';
+    sty('q2', { opacity: seg(t, B.voice + .3, B.voice + .45) }); typed($('q2t'), q2, t, B.voice + .3, 34);
+    const a2 = 'Done. Follow-up added for Priya, tomorrow 10:00 AM.';
+    const d2 = sp(t, B.does, .5); sty('a2', { opacity: clamp(d2 * 1.5), transform: `scale(${lerp(.7, 1, d2)})`, transformOrigin: '0 50%' }); typed($('a2t'), a2, t, B.does, 60); draw($('a2k'), seg(t, B.does + .1, B.does + .4), 30);
+  }
+  // S5 manager report
+  if (scene('s5', t, B.mgr, B.logo)) {
+    const p = sp(t, B.mgr, .7); sty('mP', { transform: `translateY(${(1 - p) * 100}px) scale(${lerp(.88, 1, p)})` });
+    const oq = sp(t, B.mgr + 1.3, .55) * (1 - eio(seg(t, B.q - .3, B.q))); sty('oneQ', { opacity: clamp(oq * 1.4), transform: `scale(${lerp(1.6, 1, e5(seg(t, B.mgr + 1.3, B.mgr + 2.0)))})`, filter: oq < .9 ? `blur(${(1 - clamp(oq)) * 12}px)` : 'none' });
+    const mq = '“What did Rahul do today?”'; sty('mq', { opacity: seg(t, B.q, B.q + .15) }); typed($('mqt'), mq, t, B.q, 24);
+    const vals = [18, 9, 12], at = [B.calls, B.leads, B.fus];
+    vals.forEach((v, i) => { const k = sp(t, at[i] - .15, .55); sty('st' + i, { opacity: clamp(k * 1.5), transform: `translateY(${(1 - k) * 60}px) scale(${lerp(.7, 1, k)})` });
+      $('v' + i).textContent = Math.round(v * e5(seg(t, at[i] - .1, at[i] + .9))); });
+    sty('illus', { opacity: seg(t, B.calls + .3, B.calls + .7) });
+    ACTS.forEach((_, i) => { const k = sp(t, B.every + i * .16, .5); sty('ac' + i, { opacity: clamp(k * 1.5), transform: `translateX(${(1 - k) * 200}px)` }); });
+    const ch = t < B.yesterday ? 'Today' : t < B.range ? 'Yesterday' : '1 – 20 Dec';
+    $('chipT').textContent = ch; const cp = Math.max(sp(t, B.yesterday, .4) * (t < B.range ? 1 : 0), sp(t, B.range, .4)) || 0;
+    const pulse = t > B.yesterday ? Math.max(0, 1 - Math.min(Math.abs(t - B.yesterday), Math.abs(t - B.range)) * 3) : 0;
+    sty('chip', { transform: `scale(${1 + .12 * pulse})`, background: pulse > .1 ? '#E8F3EC' : '#fff' });
+    sty('mq', { transform: `translateY(${-eio(seg(t, B.calls - .6, B.calls - .2)) * 0}px)` });
+  }
+  // S6 logo
+  if (scene('s6', t, B.logo, 99, .45, .1)) {
+    const w = e5(seg(t, B.logo + .1, B.logo + .9));
+    sty('logoWrap', { clipPath: `inset(0 ${(1 - clamp(w * 1.3)) * 100}% 0 0)`, transform: `translateY(${(1 - w) * 30 - eio(seg(t, B.tagline_1 - .3, B.tagline_1 + .5)) * 60}px)`, filter: w < .97 ? `blur(${(1 - w) * 10}px)` : 'none' });
+    const a = sp(t, B.tagline_1, .6), b = sp(t, B.tagline_2, .6);
+    sty('tg1', { opacity: clamp(a * 1.4), transform: `translateY(${(1 - a) * 36}px)`, filter: a < .95 ? `blur(${(1 - clamp(a)) * 10}px)` : 'none' });
+    sty('tg2', { opacity: clamp(b * 1.4), transform: `translateY(${(1 - b) * 36}px)`, filter: b < .95 ? `blur(${(1 - clamp(b)) * 10}px)` : 'none' });
+    const e = $('exe').getBoundingClientRect(), fr = $('frame').getBoundingClientRect(), sx = 1080 / fr.width;
+    const ux = (e.left - fr.left) * sx, uw = e.width * sx, uy = (e.bottom - fr.top) * sx - 4;
+    $('underP').setAttribute('d', `M${ux} ${uy} C ${ux + uw * .3} ${uy - 12} ${ux + uw * .7} ${uy - 14} ${ux + uw} ${uy - 4}`); draw($('underP'), eio(seg(t, B.tagline_2 + .45, B.tagline_2 + .95)), uw + 40);
+    center('dm', 1180); pop($('dm'), sp(t, B.dm - .05, .55), .4);
+    const cu = eio(seg(t, B.dm - .6, B.dm - .1)); sty('cursor', { opacity: seg(t, B.dm - .6, B.dm - .4) * (1 - seg(t, B.dm + .9, B.dm + 1.2)), transform: `translate(${lerp(980, 700, cu)}px, ${lerp(1500, 1250, cu)}px) scale(${t > B.dm - .1 && t < B.dm + .05 ? .85 : 1})` });
+  }
+  drawCap(t);
+}
+
+async function init() {
+  TL = await (await fetch('timeline.json')).json(); B = TL.beats; CAPS = TL.captions;
+  buildStatic();
+  await document.fonts.load('400 66px SerifI', 'Lead'); await document.fonts.load('900 100px Inter'); await document.fonts.ready;
+  await new Promise((r) => { const i = $('logoImg'); if (i.complete) r(); else { i.onload = r; i.onerror = r; } });
+  window.READY = true;
+  if (!/capture/.test(location.search)) { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % TL.duration); requestAnimationFrame(loop); }; loop(); }
+}
+window.renderAt = (t) => render(t);
+window.renderCover = () => { drawBG(2); document.querySelectorAll('.scene').forEach((e) => (e.style.display = 'none')); $('cap').innerHTML = '';
+  const c = $('cv'); c.innerHTML = c.innerHTML.replace('ICON_imp', ICON.imp).replace('ICON_usr', ICON.usr).replace('ICON_cal', ICON.cal);
+  sty(c, { display: 'block', opacity: 1, transform: 'none', filter: 'none' }); };
+init();
+</script>
+</body>
+</html>

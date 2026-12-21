@@ -1,0 +1,226 @@
+{
+ "audio": "audio/voice.mp3",
+ "voice": "ElevenLabs eleven_v4 · Abhinav - Cinematic & Commercial (FZR0D9lmzMmmEW7i8jrS) · take 2",
+ "duration": 40.202449,
+ "captions": [
+  {
+   "s": 0.16,
+   "e": 1.76,
+   "t": "11:47 PM."
+  },
+  {
+   "s": 1.8,
+   "e": 2.3,
+   "t": "A new *lead"
+  },
+  {
+   "s": 2.32,
+   "e": 2.85,
+   "t": "just filled your"
+  },
+  {
+   "s": 2.92,
+   "e": 3.84,
+   "t": "*Meta ad form."
+  },
+  {
+   "s": 3.92,
+   "e": 5.3,
+   "t": "Your team is *asleep."
+  },
+  {
+   "s": 5.52,
+   "e": 6.56,
+   "t": "SEEAKK *isn't."
+  },
+  {
+   "s": 6.6,
+   "e": 7.75,
+   "t": "The lead lands in SEEAKK"
+  },
+  {
+   "s": 7.84,
+   "e": 8.64,
+   "t": "*automatically."
+  },
+  {
+   "s": 8.68,
+   "e": 9.2,
+   "t": "It's *assigned"
+  },
+  {
+   "s": 9.24,
+   "e": 10.08,
+   "t": "to a salesperson,"
+  },
+  {
+   "s": 10.12,
+   "e": 11.12,
+   "t": "and the first *follow-up"
+  },
+  {
+   "s": 11.2,
+   "e": 12.5,
+   "t": "is already created."
+  },
+  {
+   "s": 12.56,
+   "e": 13.55,
+   "t": "If nobody touches it"
+  },
+  {
+   "s": 13.64,
+   "e": 14.8,
+   "t": "within the time you set,"
+  },
+  {
+   "s": 14.88,
+   "e": 15.7,
+   "t": "SEEAKK passes it"
+  },
+  {
+   "s": 15.72,
+   "e": 16.9,
+   "t": "to the *next person."
+  },
+  {
+   "s": 17.0,
+   "e": 18.1,
+   "t": "No lead *waits."
+  },
+  {
+   "s": 18.29,
+   "e": 19.55,
+   "t": "And there's an *AI assistant"
+  },
+  {
+   "s": 19.6,
+   "e": 20.35,
+   "t": "built in."
+  },
+  {
+   "s": 20.44,
+   "e": 21.25,
+   "t": "Ask it *anything"
+  },
+  {
+   "s": 21.28,
+   "e": 22.05,
+   "t": "about SEEAKK."
+  },
+  {
+   "s": 22.12,
+   "e": 23.38,
+   "t": "Or just say what you need,"
+  },
+  {
+   "s": 23.4,
+   "e": 24.56,
+   "t": "and it *does it for you."
+  },
+  {
+   "s": 24.64,
+   "e": 25.3,
+   "t": "Managers,"
+  },
+  {
+   "s": 25.36,
+   "e": 26.96,
+   "t": "you only need *one question."
+  },
+  {
+   "s": 27.04,
+   "e": 28.32,
+   "t": "“What did *Rahul do today?”"
+  },
+  {
+   "s": 28.36,
+   "e": 29.3,
+   "t": "You get his *calls,"
+  },
+  {
+   "s": 29.4,
+   "e": 30.0,
+   "t": "his *leads,"
+  },
+  {
+   "s": 30.08,
+   "e": 30.85,
+   "t": "his *follow-ups,"
+  },
+  {
+   "s": 30.92,
+   "e": 31.8,
+   "t": "and *every action"
+  },
+  {
+   "s": 31.84,
+   "e": 32.75,
+   "t": "he took in SEEAKK."
+  },
+  {
+   "s": 32.88,
+   "e": 33.95,
+   "t": "Today, yesterday,"
+  },
+  {
+   "s": 34.04,
+   "e": 35.28,
+   "t": "or *any date range."
+  },
+  {
+   "s": 35.36,
+   "e": 36.0,
+   "t": "SEEAKK."
+  },
+  {
+   "s": 36.08,
+   "e": 37.05,
+   "t": "From Sales Targets"
+  },
+  {
+   "s": 37.08,
+   "e": 38.4,
+   "t": "to Sales *Execution."
+  },
+  {
+   "s": 38.48,
+   "e": 39.2,
+   "t": "*DM “DEMO”"
+  },
+  {
+   "s": 39.24,
+   "e": 40.16,
+   "t": "to see it live."
+  }
+ ],
+ "beats": {
+  "form": 2.0,
+  "asleep": 4.2,
+  "isnt": 5.52,
+  "import": 6.6,
+  "imp": 7.84,
+  "assign": 8.96,
+  "fu": 10.72,
+  "reassign": 12.56,
+  "next": 16.0,
+  "nowait": 17.0,
+  "ai": 18.29,
+  "ask": 20.44,
+  "voice": 22.12,
+  "does": 23.68,
+  "mgr": 24.64,
+  "q": 27.04,
+  "calls": 29.0,
+  "leads": 29.6,
+  "fus": 30.24,
+  "every": 31.12,
+  "yesterday": 33.32,
+  "range": 34.4,
+  "logo": 35.36,
+  "tagline_1": 36.08,
+  "tagline_2": 37.08,
+  "cta": 38.45,
+  "dm": 38.48
+ }
+}
