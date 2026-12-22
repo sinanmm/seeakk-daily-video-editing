@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>SEEAKK Reel 007 ML · WhatsApp</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.otf); font-weight: 600; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Bold.otf); font-weight: 700; }
+@font-face { font-family: Inter; src: url(fonts/Inter-ExtraBold.otf); font-weight: 800; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Black.otf); font-weight: 900; }
+@font-face { font-family: SerifI; src: url(fonts/LiberationSerif-Italic.ttf); }
+@font-face { font-family: Anek; src: url(fonts/anek-600-malayalam.woff2) format('woff2'); font-weight: 600; unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832; }
+@font-face { font-family: Anek; src: url(fonts/anek-600-latin.woff2) format('woff2'); font-weight: 600; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Anek; src: url(fonts/anek-800-malayalam.woff2) format('woff2'); font-weight: 800; unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832; }
+@font-face { font-family: Anek; src: url(fonts/anek-800-latin.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root { --o: #007232; --o2: #4CB424; --ink: #0E0F12; --g: #6B7280; --bg: #FAFAF7; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: Inter, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#frame { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+#bgc { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.scene { position: absolute; inset: 0; opacity: 0; display: none; will-change: transform, opacity, filter; }
+.abs { position: absolute; }
+.soft { outline: 1px solid transparent; backface-visibility: hidden; }
+.bracket { position: absolute; width: 86px; height: 86px; border: 0 solid var(--o); }
+.pill { display: inline-flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px; font: 800 38px Inter; white-space: nowrap; }
+.pill.f { background: var(--o); color: #fff; box-shadow: 0 14px 34px rgba(0,114,50,.28); }
+.pill.o { background: #fff; color: var(--ink); border: 4px solid var(--ink); }
+.card { position: absolute; background: #fff; border-radius: 44px; box-shadow: 0 50px 100px rgba(14,15,18,.14), 0 12px 30px rgba(14,15,18,.08); }
+.lbl { font: 700 26px Inter; letter-spacing: .22em; color: var(--g); text-transform: uppercase; }
+.note { left: 0; width: 1080px; text-align: center; font: 600 24px Inter; color: #9A9EA6; letter-spacing: .04em; }
+.av { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 800 40px Inter; color: #fff; flex-shrink: 0; }
+.row { display: flex; align-items: center; gap: 26px; }
+.hex { position: absolute; width: 170px; height: 188px; }
+.node { position: absolute; left: 300px; width: 680px; height: 150px; padding: 26px 34px; border-radius: 34px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); }
+.node .t { font: 900 44px Inter; letter-spacing: -.02em; } .node .s { font: 600 28px Inter; color: var(--g); margin-top: 8px; }
+.col { position: absolute; top: 300px; width: 440px; height: 330px; border-radius: 36px; border: 4px dashed #D3D5CC; }
+.col .h { position: absolute; left: 26px; top: 22px; display: flex; align-items: center; gap: 16px; font: 900 40px Inter; }
+.panel { position: absolute; left: 90px; top: 230px; width: 900px; height: 1080px; border-radius: 48px; background: #fff; box-shadow: 0 50px 100px rgba(14,15,18,.14); overflow: hidden; }
+.ph { height: 140px; background: #F1F2EE; display: flex; align-items: center; gap: 22px; padding: 0 38px; }
+.bub { position: absolute; max-width: 700px; padding: 26px 32px; border-radius: 34px; font: 700 36px/1.32 Inter; }
+.bub.u { right: 38px; background: var(--o); color: #fff; border-bottom-right-radius: 10px; }
+.bub.a { left: 38px; background: #F1F2EE; color: var(--ink); border-bottom-left-radius: 10px; }
+.stat { position: absolute; top: 300px; width: 250px; height: 190px; border-radius: 30px; background: #F6F7F3; padding: 24px 26px; }
+.stat b { display: block; font: 900 84px/1 Inter; letter-spacing: -.03em; color: var(--o); } .stat span { font: 700 26px Inter; color: var(--g); }
+.act { position: absolute; left: 40px; width: 820px; height: 92px; display: flex; align-items: center; gap: 22px; font: 700 32px Inter; border-bottom: 3px solid #EEEFEA; }
+.act i { font-style: normal; font: 800 28px Inter; color: var(--o); width: 110px; }
+#cap { position: absolute; left: 60px; right: 60px; top: 1420px; height: 230px; display: flex; align-items: center; justify-content: center; text-align: center; }
+#cap .line { font: 800 66px/1.26 Anek; padding: 18px 36px; border-radius: 30px; letter-spacing: -.01em; color: var(--ink); }
+#cap .w { display: inline-block; margin: 0 .12em; will-change: transform, opacity, filter; }
+#cap .hi { color: var(--o); }
+#cap .lat.hi { font-family: SerifI; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+
+.phone { position: absolute; border-radius: 64px; background: #0E0F12; box-shadow: 0 50px 100px rgba(14,15,18,.25); }
+.phone .scr { position: absolute; inset: 18px; border-radius: 48px; background: #F4F5F1; overflow: hidden; }
+.mb { position: absolute; max-width: 600px; padding: 22px 28px; border-radius: 30px; font: 700 34px/1.3 Inter; }
+.mb.l { left: 34px; background: #F1F2EE; border-bottom-left-radius: 8px; }
+.mb.r { right: 34px; background: #E3F3E8; border-bottom-right-radius: 8px; }
+.mb small { display: block; font: 800 22px Inter; color: #007232; margin-bottom: 4px; letter-spacing: .04em; }
+.mb .tm { display: block; text-align: right; font: 700 20px Inter; color: #8B9098; margin-top: 6px; }
+.tpl { position: absolute; left: 110px; width: 860px; height: 170px; border-radius: 36px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); padding: 28px 34px; }
+.tpl .t { font: 900 44px Inter; } .tpl .s { font: 600 26px Inter; color: #6B7280; margin-top: 8px; width: 560px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sw { position: absolute; right: 34px; top: 52px; width: 140px; height: 72px; border-radius: 36px; background: #DCDDD5; }
+.sw i { position: absolute; top: 8px; left: 8px; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+.ibx { position: absolute; left: 40px; width: 820px; height: 120px; display: flex; align-items: center; gap: 22px; border-bottom: 3px solid #EEEFEA; }
+.ibx .n { font: 900 34px Inter; } .ibx .m { font: 600 26px Inter; color: #6B7280; margin-top: 4px; white-space: nowrap; width: 520px; overflow: hidden; text-overflow: ellipsis; }
+.ibx .st { margin-left: auto; font: 800 22px Inter; color: #007232; background: #E8F3EC; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <canvas id="bgc" width="540" height="960"></canvas>
+
+  <!-- S1 hook: what did your staff say on WhatsApp? -->
+  <div class="scene" id="s1">
+    <div class="phone soft" id="ph1" style="left:330px;top:300px;width:420px;height:840px"><div class="scr">
+      <div style="height:120px;background:#E9EAE5;display:flex;align-items:center;gap:16px;padding:0 26px"><div class="av" style="width:64px;height:64px;font-size:28px;background:#9A9EA6">P</div><div style="font:900 30px Inter">Priya</div></div>
+      <div id="blurChats" style="filter:blur(9px)">
+        <div class="mb l" style="top:160px;max-width:300px;font-size:26px">Price details please?</div>
+        <div class="mb r" style="top:270px;max-width:300px;font-size:26px">Sure, I'll share now…</div>
+        <div class="mb l" style="top:400px;max-width:300px;font-size:26px">Can we visit Sunday?</div>
+        <div class="mb r" style="top:510px;max-width:300px;font-size:26px">Let me check and…</div>
+      </div>
+      <svg class="abs" id="lock" style="left:150px;top:330px" width="100" height="120" viewBox="0 0 100 120"><rect x="10" y="50" width="80" height="64" rx="14" fill="#0E0F12"/><path d="M28 52 V34 a22 22 0 0 1 44 0 V52" fill="none" stroke="#0E0F12" stroke-width="12"/><circle cx="50" cy="80" r="9" fill="#fff"/></svg>
+    </div></div>
+    <div class="abs" id="vf1"></div>
+    <div class="abs lbl" id="phL" style="left:0;width:1080px;top:1170px;text-align:center">Staff's personal phone</div>
+    <div class="abs soft" id="qm" style="left:760px;top:250px;font:900 300px/1 Inter;color:#007232">?</div>
+  </div>
+
+  <!-- S2 staff leaves, chats leave too -->
+  <div class="scene" id="s2">
+    <div class="abs" id="stf" style="left:420px;top:420px;width:240px;height:420px">
+      <svg width="240" height="300" viewBox="0 0 86 96" style="display:block"><circle cx="43" cy="26" r="22" fill="#6B7280"/><path d="M4 96 C4 60 22 52 43 52 C64 52 82 60 82 96Z" fill="#6B7280"/></svg>
+      <div class="phone" style="left:170px;top:150px;width:90px;height:170px;border-radius:20px"></div>
+      <div style="text-align:center;font:900 44px Inter;margin-top:14px">Staff</div>
+    </div>
+    <div id="flyMsgs"></div>
+    <div class="abs pill o soft" id="gone" style="left:0;top:1060px;font-size:36px;border-width:3px">Chat history: gone</div>
+    <svg class="abs" id="door" style="left:900px;top:380px" width="140" height="500" viewBox="0 0 140 500"><rect x="10" y="10" width="120" height="480" rx="10" fill="none" stroke="#0E0F12" stroke-width="10"/><circle cx="100" cy="260" r="10" fill="#0E0F12"/></svg>
+  </div>
+
+  <!-- S3 SEEAKK <-> WhatsApp Business API -->
+  <div class="scene" id="s3">
+    <div class="card soft" id="nA" style="left:100px;top:470px;width:380px;height:220px;display:grid;place-items:center"><img src="assets/logo.png" style="width:300px;display:block"></div>
+    <div class="card soft" id="nB" style="left:600px;top:470px;width:380px;height:220px;padding:34px 30px"><svg width="70" height="70" viewBox="-35 -35 70 70"><path d="M-26 -18 a10 10 0 0 1 10 -10 h32 a10 10 0 0 1 10 10 v22 a10 10 0 0 1 -10 10 h-18 l-14 12 v-12 h0 a10 10 0 0 1 -10 -10z" fill="#007232"/></svg>
+      <div style="font:900 40px/1.1 Inter;margin-top:10px">WhatsApp</div><div style="font:700 28px Inter;color:#6B7280">Business API</div></div>
+    <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><path id="link" d="M480 580 L600 580" fill="none" stroke="#007232" stroke-width="12" stroke-linecap="round" stroke-dasharray="6 18"/></svg>
+    <div id="pulses"></div>
+    <div class="abs pill f soft" id="conn" style="left:0;top:800px;font-size:42px">✓ Connected</div>
+  </div>
+
+  <!-- S4 lead page with the chat thread + S5 send from SEEAKK -->
+  <div class="scene" id="s4">
+    <div class="panel soft" id="lp">
+      <div class="ph"><div class="av" style="width:84px;height:84px;font-size:36px;background:#E8F3EC;color:#007232">P</div><div><div style="font:900 44px Inter">Priya</div><div style="font:600 26px Inter;color:#6B7280">Interiors enquiry · Owner: Rahul</div></div>
+        <div class="abs pill o" style="right:34px;top:42px;font-size:24px;padding:8px 20px;border-width:3px">WhatsApp</div></div>
+      <div class="mb l soft" id="m0" style="top:180px">Hi, I need a quote for 2BHK interiors.<span class="tm">10:02</span></div>
+      <div class="mb r soft" id="m1" style="top:340px"><small>RAHUL</small>Sure! Sharing our package details now.<span class="tm">10:05 ✓✓</span></div>
+      <div class="mb l soft" id="m2" style="top:540px">Can we see a sample site?<span class="tm">10:20</span></div>
+      <div class="mb r soft" id="m3" style="top:700px"><small>RAHUL · SENT FROM SEEAKK</small><span id="m3t">Tomorrow 11 AM site visit okay?</span><span class="tm" id="m3k">11:02 ✓✓</span></div>
+      <div class="abs" id="comp" style="left:30px;top:950px;width:840px;height:100px;border-radius:50px;background:#F1F2EE;display:flex;align-items:center;padding:0 30px;font:700 32px Inter;color:#0E0F12"><span id="compT"></span><span id="caret" style="display:inline-block;width:3px;height:38px;background:#007232;margin-left:4px"></span>
+        <div class="abs" id="sendB" style="right:10px;top:10px;width:80px;height:80px;border-radius:50%;background:#007232;display:grid;place-items:center"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M4 20 L36 4 L26 36 L20 22 Z" fill="#fff"/></svg></div></div>
+    </div>
+    <div class="abs note" style="top:1330px">Concept illustration · sample names</div>
+  </div>
+
+  <!-- S6 new lead -> automatic welcome message -->
+  <div class="scene" id="s6">
+    <div class="card soft" id="nl" style="left:160px;top:280px;width:760px;height:220px;padding:36px 40px">
+      <div class="row" style="justify-content:space-between"><div class="pill o" style="font-size:26px;padding:8px 20px;border-width:3px">New lead</div><div style="font:700 26px Inter;color:#9A9EA6">just now</div></div>
+      <div style="font:900 54px Inter;margin-top:24px">Arjun · Solar enquiry</div></div>
+    <svg class="abs" id="bolt" style="left:490px;top:540px" width="100" height="140" viewBox="0 0 100 140"><path d="M60 4 L14 80 H48 L38 136 L86 54 H52 Z" fill="#4CB424" stroke="#0E0F12" stroke-width="6" stroke-linejoin="round"/></svg>
+    <div class="phone soft" id="ph2" style="left:240px;top:700px;width:600px;height:560px"><div class="scr">
+      <div class="mb r" id="wm" style="top:40px;right:26px;max-width:520px;font-size:32px"><small>AUTO · WELCOME</small>Hi Arjun 👋 Thanks for your enquiry. Our team will call you shortly.<span class="tm">✓✓</span></div></div></div>
+    <div class="abs note" style="top:1290px">Concept illustration · example message</div>
+  </div>
+
+  <!-- S7 template automations -->
+  <div class="scene" id="s7">
+    <div class="abs lbl" style="left:0;width:1080px;top:250px;text-align:center">Example templates · automatic</div>
+    <div class="tpl soft" id="t0" style="top:330px"><div class="t">Welcome</div><div class="s">“Hi {name}, thanks for your enquiry…”</div><div class="sw" id="w0"><i></i></div></div>
+    <div class="tpl soft" id="t1" style="top:530px"><div class="t">Follow-up reminder</div><div class="s">“Hi {name}, just checking in on…”</div><div class="sw" id="w1"><i></i></div></div>
+    <div class="tpl soft" id="t2" style="top:730px"><div class="t">Site visit confirmation</div><div class="s">“Your site visit is on {date} at {time}…”</div><div class="sw" id="w2"><i></i></div></div>
+    <div class="abs pill f soft" id="autoP" style="left:0;top:960px;font-size:40px">⚡ Automatic</div>
+  </div>
+
+  <!-- S8 every conversation in one place -->
+  <div class="scene" id="s8">
+    <div class="panel soft" id="ib">
+      <div class="ph"><div class="av" style="width:80px;height:80px;font-size:34px;background:#0E0F12">M</div><div><div style="font:900 44px Inter">All conversations</div><div style="font:600 26px Inter;color:#6B7280">Manager view</div></div></div>
+      <div id="rows"></div>
+    </div>
+    <div class="abs" id="vf8"></div>
+    <div class="abs note" style="top:1330px">Concept illustration · sample names</div>
+  </div>
+
+  <!-- S9 logo + tagline + DM DEMO -->
+  <div class="scene" id="s9">
+    <div class="abs" id="logoWrap" style="left:0;width:1080px;top:560px;height:240px;overflow:hidden"><img id="logoImg" src="assets/logo.png" style="display:block;width:680px;margin:0 auto"></div>
+    <div class="abs" id="tg1" style="left:0;width:1080px;top:880px;text-align:center;font:800 64px Inter;letter-spacing:-.025em;color:#5B606B">From Sales Targets</div>
+    <div class="abs" id="tg2" style="left:0;width:1080px;top:965px;text-align:center;font:800 64px Inter;letter-spacing:-.025em">to Sales <span id="exe" style="color:#007232;font-family:SerifI;font-weight:400;font-size:1.15em">Execution.</span></div>
+    <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><path id="underP" fill="none" stroke="#4CB424" stroke-width="10" stroke-linecap="round"/></svg>
+    <div class="abs pill f soft" id="dm" style="left:0;top:1180px;font-size:58px;padding:24px 52px">DM “DEMO”</div>
+    <svg class="abs" id="cursor" style="left:0;top:0" width="70" height="90" viewBox="0 0 70 90"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#fff" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- cover (not in the film) -->
+  <div class="scene" id="cv">
+    <div class="abs" style="left:0;width:1080px;top:300px;text-align:center;font:800 84px/1.25 Anek">Staff WhatsApp-ൽ<br>എന്താ പറഞ്ഞത്?</div>
+    <div class="abs" style="left:0;width:1080px;top:540px;text-align:center;font:800 64px Anek;color:#007232">ഇനി SEEAKK-ൽ കാണാം.</div>
+    <div class="abs" style="left:110px;top:690px;width:860px">
+      <div class="mb l" style="position:relative;left:0;margin-bottom:24px;display:inline-block">Hi, I need a quote for 2BHK interiors.</div><br>
+      <div class="mb r" style="position:relative;right:auto;margin-left:150px;margin-bottom:24px;display:inline-block"><small>AUTO · WELCOME</small>Thanks for your enquiry! 👋</div><br>
+      <div class="mb r" style="position:relative;right:auto;margin-left:150px;display:inline-block"><small>RAHUL · SENT FROM SEEAKK</small>Tomorrow 11 AM site visit okay?</div>
+    </div>
+    <div class="abs pill f" style="left:50%;transform:translateX(-50%);top:1290px;font-size:40px">WhatsApp API + auto templates</div>
+    <div class="card" style="left:330px;top:1460px;width:420px;height:140px;border-radius:70px;display:grid;place-items:center"><img src="assets/logo.png" style="width:310px;display:block"></div>
+  </div>
+
+  <div id="cap"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eo = (k) => 1 - Math.pow(1 - k, 3), e5 = (k) => 1 - Math.pow(1 - k, 5), eio = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eioq = (k) => k < .5 ? 16 * k ** 5 : 1 - Math.pow(-2 * k + 2, 5) / 2;
+const spring = (k, z = .5, f = 2) => k <= 0 ? 0 : k >= 3 ? 1 : 1 - Math.exp(-6 * z * k) * Math.cos(f * Math.PI * k);
+const sp = (t, at, dur = .65) => spring(Math.max(0, t - at) / dur);
+function sty(el, o) { if (typeof el === 'string') el = $(el); for (const k in o) el.style[k] = o[k]; }
+let TL, B, CAPS;
+function scene(id, t, a, b, din = .42, dout = .38) {
+  const el = $(id);
+  if (t < a - .02 || t > b + .02) { el.style.display = 'none'; return 0; }
+  const i = eioq(seg(t, a - .02, a + din)), o = eioq(seg(t, b - dout, b + .02));
+  const x = (1 - i) * 900 - o * 900, v = Math.min(i, 1 - o), sm = Math.abs((1 - i) * i * 4 + o * (1 - o) * 4);
+  el.style.display = 'block'; el.style.opacity = clamp(v * 1.6);
+  el.style.transform = `translateX(${x}px) scaleX(${1 + sm * .12})`; el.style.filter = sm > .02 ? `blur(${sm * 12}px)` : 'none';
+  return 1;
+}
+const brackets = () => [['left', 'top'], ['right', 'top'], ['left', 'bottom'], ['right', 'bottom']].map(([a, b]) =>
+  `<div class="bracket" style="${a}:0;${b}:0;border-${a}-width:9px;border-${b}-width:9px;border-${b}-${a}-radius:26px"></div>`).join('');
+function setVF(id, x, y, w, h) { const el = $(id); sty(el, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); if (!el.innerHTML) el.innerHTML = brackets(); }
+const draw = (p, k, len) => { p.style.strokeDasharray = len; p.style.strokeDashoffset = len * (1 - clamp(k)); };
+const pop = (el, k, from = .5) => sty(el, { opacity: clamp(k * 1.5), transform: `scale(${lerp(from, 1, k)})` });
+const center = (id, top) => { const el = $(id); el.style.top = top + 'px'; el.style.left = (540 - el.offsetWidth / 2) + 'px'; };
+const typed = (el, text, t, a, cps = 26) => { const n = clamp((t - a) * cps / Math.max(1, text.length)) * text.length; el.textContent = text.slice(0, Math.floor(n)); };
+const bg = $('bgc').getContext('2d');
+function drawBG(t) {
+  bg.fillStyle = '#FAFAF7'; bg.fillRect(0, 0, 540, 960);
+  const rings = [[70, 60, 210, .0], [520, 880, 250, 1.4], [480, 120, 150, 2.6], [40, 820, 170, 3.3]];
+  bg.save(); bg.filter = 'blur(10px)';
+  rings.forEach(([x, y, r, ph], i) => { const a = t * .25 + ph; bg.strokeStyle = `rgba(0,114,50,${.08 + .03 * Math.sin(t + i)})`; bg.lineWidth = 34;
+    bg.beginPath(); bg.arc(x + 14 * Math.sin(t * .3 + i), y + 10 * Math.cos(t * .27 + i), r, a, a + Math.PI * 1.15); bg.stroke(); });
+  bg.restore();
+}
+let capIdx = -1;
+function buildCap(i) {
+  const box = $('cap'); box.innerHTML = ''; const c = CAPS[i]; if (!c) return;
+  const line = document.createElement('div'); line.className = 'line';
+  c.words = c.t.split(/\s+/).map((w) => { const s = document.createElement('span'); const hi = w.startsWith('*'); const txt = w.replace('*', ''), lat = /^[A-Za-z“]/.test(txt) && !/-/.test(txt); s.className = 'w' + (hi ? ' hi' : '') + (lat ? ' lat' : ''); s.textContent = txt; line.appendChild(s); return s; });
+  box.appendChild(line);
+}
+function drawCap(t) {
+  const hide = t >= B.logo - .05 && t < B.cta - .05;
+  const i = hide ? -1 : CAPS.findIndex((c) => t >= c.s - .04 && t < c.e); if (i !== capIdx) { capIdx = i; buildCap(i); }
+  if (i < 0) return; const c = CAPS[i], n = c.words.length, span = Math.min(c.e - c.s, .2 + n * .17), out = 1 - seg(t, c.e - .1, c.e);
+  const plate = t >= B.thread && t < B.logo, ln = $('cap').firstChild;
+  if (ln) { ln.style.background = plate ? 'rgba(250,250,247,.95)' : 'transparent'; ln.style.boxShadow = plate ? '0 18px 44px rgba(0,0,0,.12)' : 'none'; }
+  c.words.forEach((w, j) => { const at = c.s + j / Math.max(1, n) * span * .7, k = sp(t, at, .5), b = 1 - eo(seg(t, at, at + .25));
+    w.style.opacity = clamp(k * 1.5) * out; w.style.transform = `translateY(${(1 - k) * 26}px)`; w.style.filter = b > .01 ? `blur(${b * 12}px)` : 'none'; });
+}
+const ROWS = [['P', 'Priya · Interiors', 'Rahul: Tomorrow 11 AM site visit okay?', 'Rahul'], ['A', 'Arjun · Solar', 'Auto: Thanks for your enquiry 👋', 'Auto'], ['M', 'Meera · Study abroad', 'Anu: Sharing the course list now', 'Anu'], ['V', 'Vivek · Car', 'Auto: Reminder for your test drive', 'Auto'], ['S', 'Sana · Real estate', 'Rahul: Brochure sent ✓✓', 'Rahul']];
+function buildStatic() {
+  setVF('vf1', 300, 270, 480, 900);
+  $('flyMsgs').innerHTML = [0, 1, 2, 3].map((i) => `<div class="mb ${i % 2 ? 'r' : 'l'} fm" style="top:${300 + i * 120}px;${i % 2 ? 'right:620px' : 'left:120px'};font-size:26px;max-width:300px">${['Price please?', 'Sharing now', 'Sunday visit?', 'Confirmed ✓'][i]}</div>`).join('');
+  $('pulses').innerHTML = [0, 1, 2].map((i) => `<div class="abs pu" style="width:26px;height:26px;border-radius:50%;background:#4CB424;top:567px"></div>`).join('');
+  $('rows').innerHTML = ROWS.map(([a, n, m, s], i) => `<div class="ibx soft" id="r${i}" style="top:${180 + i * 130}px"><div class="av" style="width:76px;height:76px;font-size:32px;background:${['#007232', '#4CB424', '#0E0F12', '#6B7280', '#0B5A2A'][i]}">${a}</div><div><div class="n">${n}</div><div class="m">${m}</div></div><div class="st">${s}</div></div>`).join('');
+}
+function render(t) {
+  drawBG(t);
+  if (scene('s1', t, -1, B.problem, .1, .38)) {
+    const p = sp(t, 0, .7); sty('ph1', { opacity: clamp(p * 1.5), transform: `translateY(${(1 - p) * 140}px) rotate(${(1 - p) * -8 + Math.sin(t * 1.3) * 1.2}deg)` });
+    const q = e5(seg(t, .3, 1.1)); sty('qm', { opacity: clamp(q * 3), transform: `scale(${lerp(2.4, 1, q)}) rotate(${Math.sin(t * 2) * 4}deg)`, filter: q < .98 ? `blur(${(1 - q) * 16}px)` : 'none' });
+    pop($('lock'), sp(t, B.know, .5), .3); pop($('vf1'), sp(t, B.know + .1, .55), 1.35); sty('phL', { opacity: seg(t, B.know + .3, B.know + .7) });
+  }
+  if (scene('s2', t, B.problem, B.connect)) {
+    const w = eio(seg(t, B.gone, B.gone + 1.0)); sty('stf', { transform: `translateX(${w * 560}px)`, opacity: 1 - seg(t, B.gone + .7, B.gone + 1.0) });
+    [...$('flyMsgs').children].forEach((m, i) => { const a = sp(t, B.problem + .3 + i * .15, .5), g = eio(seg(t, B.gone2 + i * .08, B.gone2 + .6 + i * .08));
+      m.style.opacity = clamp(a * 1.5) * (1 - g); m.style.transform = `translate(${g * 300}px, ${-g * 60}px) scale(${lerp(.6, 1, a) * (1 - .5 * g)})`; m.style.filter = g > .02 ? `blur(${g * 10}px)` : 'none'; });
+    center('gone', 1060); pop($('gone'), sp(t, B.gone2 + .3, .5), .5);
+  }
+  if (scene('s3', t, B.connect, B.thread)) {
+    pop($('nA'), sp(t, B.connect + .1, .6), .5); pop($('nB'), sp(t, B.api - .2, .6), .5);
+    const L = $('link'); L.style.opacity = seg(t, B.api, B.api + .3); L.style.strokeDashoffset = -t * 80;
+    [...$('pulses').children].forEach((d, i) => { const ph = ((t - B.api) / 1.1 + i / 3) % 1; d.style.left = lerp(470, 590, ph) + 'px'; d.style.opacity = t > B.api + .2 ? Math.sin(ph * Math.PI) : 0; });
+    center('conn', 800); pop($('conn'), sp(t, B.api + .5, .5), .4);
+  }
+  if (scene('s4', t, B.thread, B.welcome)) {
+    const p = sp(t, B.thread, .7); sty('lp', { transform: `translateY(${(1 - p) * 100}px) scale(${lerp(.88, 1, p)})` });
+    ['m0', 'm1', 'm2'].forEach((id, i) => { const k = sp(t, B.msgs + i * .45, .5); sty(id, { opacity: clamp(k * 1.5), transform: `translateY(${(1 - k) * 40}px) scale(${lerp(.8, 1, k)})`, transformOrigin: i % 2 ? '100% 100%' : '0 100%' }); });
+    const msg = 'Tomorrow 11 AM site visit okay?';
+    const typing = t >= B.send && t < B.sendgo; typed($('compT'), t < B.sendgo ? msg : '', t, B.send, 24);
+    $('caret').style.opacity = (t >= B.send - .3 && t < B.sendgo) ? (Math.floor(t * 3) % 2 ? 1 : .2) : 0;
+    sty('sendB', { transform: `scale(${1 - .15 * Math.max(0, 1 - Math.abs(t - B.sendgo) * 8)})` });
+    const s = sp(t, B.sendgo, .5); sty('m3', { opacity: clamp(s * 1.5), transform: `translateY(${(1 - s) * 200}px) scale(${lerp(.7, 1, s)})`, transformOrigin: '100% 100%' });
+    $('m3k').style.color = t > B.sendgo + .6 ? '#4CB424' : '#8B9098';
+  }
+  if (scene('s6', t, B.welcome, B.tpl)) {
+    const n = sp(t, B.welcome + .05, .6); sty('nl', { opacity: clamp(n * 1.5), transform: `translateY(${(1 - n) * -160}px) rotate(${(1 - n) * -6}deg)` });
+    const b = sp(t, B.auto - .3, .45); sty('bolt', { opacity: clamp(b * 1.5), transform: `scale(${lerp(.3, 1, b)}) rotate(${(1 - b) * 30}deg)`, filter: `drop-shadow(0 0 ${20 * b}px #4CB424)` });
+    pop($('ph2'), sp(t, B.welcome + .4, .6), .7);
+    const w = sp(t, B.auto, .55); sty('wm', { opacity: clamp(w * 1.5), transform: `translateY(${(1 - w) * 60}px) scale(${lerp(.7, 1, w)})`, transformOrigin: '100% 0' });
+  }
+  if (scene('s7', t, B.tpl, B.all)) {
+    const on = [B.tpl - .5, B.fur, B.svc];
+    [0, 1, 2].forEach((i) => { const k = sp(t, B.tpl + .1 + i * .2, .55); sty('t' + i, { opacity: clamp(k * 1.5), transform: `translateX(${(1 - k) * 200}px)` });
+      const s = eio(seg(t, on[i] - .2, on[i] + .1)); $('w' + i).style.background = s > .5 ? '#007232' : '#DCDDD5'; $('w' + i).firstChild.style.left = (8 + 68 * s) + 'px';
+      $('t' + i).style.boxShadow = s > .5 ? '0 24px 50px rgba(0,114,50,.18), 0 0 0 4px #007232' : '0 24px 50px rgba(14,15,18,.10)'; });
+    center('autoP', 960); pop($('autoP'), sp(t, B.tplauto, .5), .4);
+  }
+  if (scene('s8', t, B.all, B.logo)) {
+    const p = sp(t, B.all, .7); sty('ib', { transform: `translateY(${(1 - p) * 100}px) scale(${lerp(.88, 1, p)})` });
+    ROWS.forEach((_, i) => { const k = sp(t, B.all + .3 + i * .15, .5); sty('r' + i, { opacity: clamp(k * 1.5), transform: `translateX(${(1 - k) * 220}px)` }); });
+    setVF('vf8', 70, 210, 940, 1120); pop($('vf8'), sp(t, B.mgrsee, .55), 1.2);
+  }
+  if (scene('s9', t, B.logo, 99, .45, .1)) {
+    const w = e5(seg(t, B.logo + .1, B.logo + .9));
+    sty('logoWrap', { clipPath: `inset(0 ${(1 - clamp(w * 1.3)) * 100}% 0 0)`, transform: `translateY(${(1 - w) * 30 - eio(seg(t, B.tagline_1 - .3, B.tagline_1 + .5)) * 60}px)`, filter: w < .97 ? `blur(${(1 - w) * 10}px)` : 'none' });
+    const a = sp(t, B.tagline_1, .6), b = sp(t, B.tagline_2, .6);
+    sty('tg1', { opacity: clamp(a * 1.4), transform: `translateY(${(1 - a) * 36}px)`, filter: a < .95 ? `blur(${(1 - clamp(a)) * 10}px)` : 'none' });
+    sty('tg2', { opacity: clamp(b * 1.4), transform: `translateY(${(1 - b) * 36}px)`, filter: b < .95 ? `blur(${(1 - clamp(b)) * 10}px)` : 'none' });
+    const e = $('exe').getBoundingClientRect(), fr = $('frame').getBoundingClientRect(), sx = 1080 / fr.width;
+    const ux = (e.left - fr.left) * sx, uw = e.width * sx, uy = (e.bottom - fr.top) * sx - 4;
+    $('underP').setAttribute('d', `M${ux} ${uy} C ${ux + uw * .3} ${uy - 12} ${ux + uw * .7} ${uy - 14} ${ux + uw} ${uy - 4}`); draw($('underP'), eio(seg(t, B.tagline_2 + .45, B.tagline_2 + .95)), uw + 40);
+    center('dm', 1180); pop($('dm'), sp(t, B.dm - .05, .55), .4);
+    const cu = eio(seg(t, B.dm - .6, B.dm - .1)); sty('cursor', { opacity: seg(t, B.dm - .6, B.dm - .4) * (1 - seg(t, B.dm + .9, B.dm + 1.2)), transform: `translate(${lerp(980, 700, cu)}px, ${lerp(1500, 1250, cu)}px) scale(${t > B.dm - .1 && t < B.dm + .05 ? .85 : 1})` });
+  }
+  drawCap(t);
+}
+async function init() {
+  TL = await (await fetch('timeline.json')).json(); B = TL.beats; CAPS = TL.captions;
+  buildStatic();
+  await document.fonts.load('800 66px Anek', 'മലയാളം Lead'); await document.fonts.load('400 66px SerifI', 'Lead'); await document.fonts.load('900 100px Inter'); await document.fonts.ready;
+  await new Promise((r) => { const i = $('logoImg'); if (i.complete) r(); else { i.onload = r; i.onerror = r; } });
+  window.READY = true;
+  if (!/capture/.test(location.search)) { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % TL.duration); requestAnimationFrame(loop); }; loop(); }
+}
+window.renderAt = (t) => render(t);
+window.renderCover = () => { drawBG(2); document.querySelectorAll('.scene').forEach((e) => (e.style.display = 'none')); $('cap').innerHTML = '';
+  sty($('cv'), { display: 'block', opacity: 1, transform: 'none', filter: 'none' }); };
+init();
+</script>
+</body>
+</html>
