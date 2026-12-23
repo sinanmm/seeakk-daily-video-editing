@@ -5,9 +5,8 @@ visible inside SEEAKK; send messages from SEEAKK; automatic welcome message to n
 **Brand care:** WhatsApp is named in words only. No WhatsApp logo, icon or app look: generic chat UI in SEEAKK green. All screens
 are labelled concept illustrations with sample names; template texts are examples.
 **Engine/sound:** same as Reel 006 (Motionic-video scene graph, SFX cut from the user's pack, original music bed).
-**Voice:** PENDING. ElevenLabs refused every speech request on 2026-12-22 with a server error ("Query rejected by admin query
-settings"); nothing was generated or charged. Intended: eleven_v4, "Ajay - Engaging Malayalam tone" (yK5OyHRDkLof80lsqkUP).
-timeline.json is a placeholder until the voice exists.
+**Voice:** ElevenLabs eleven_v4, "Ajay - Engaging Malayalam tone" (yK5OyHRDkLof80lsqkUP), take 1 of 2 (33.9 s), unchanged.
+Generated 2026-12-23 after ElevenLabs refused requests on 2026-12-22 (server error, nothing charged). Word timestamps drive captions and beats.
 
 ## Voiceover text
 ```

@@ -24,8 +24,8 @@ def hat(o=False): t = T(.18 if o else .05); return F('high', 7500, rng.standard_
 def ep(m, d): t = T(d); return np.sin(2 * np.pi * hz(m) * t + np.sin(2 * np.pi * hz(m) * 2 * t) * 1.4 * np.exp(-t * 6)) * np.exp(-t * 5)
 def stab(ch, d=.32): x = sum(ep(m, d) for m in ch) / len(ch); x[-200:] *= np.linspace(1, 0, 200); return x
 def sub(m, d): t = T(d); x = np.sin(2 * np.pi * hz(m - 24) * t) * np.minimum(1, t * 80) * np.exp(-t * 2.5); x[-300:] *= np.linspace(1, 0, 300); return x
-full = lambda t: (B['import'] <= t < B['ai']) or (B['mgr'] <= t < DUR - 1.2)
-light = lambda t: B['ai'] <= t < B['mgr']
+full = lambda t: (B['connect'] <= t < B['tpl']) or (B['all'] <= t < DUR - 1.2)
+light = lambda t: B['tpl'] <= t < B['all']
 for k in range(int(DUR / bt) + 1):
     t0 = k * bt; ch = CH[int(t0 / bar) % 4]
     if full(t0):
@@ -37,32 +37,24 @@ for k in range(int(DUR / bt) + 1):
     elif light(t0):
         place(drums, hat(), t0 + bt / 2, .14); place(stabs, F('low', 1400, stab(ch, .5)), t0 + bt / 2, .24)
         if k % 2 == 0: place(bass, sub(ch[0], bt * .9), t0, .35)
-    elif t0 < B['import']:
+    elif t0 < B['connect']:
         if k % 2: place(stabs, F('low', 900, stab(ch, .5)), t0, .22)
 ph = (np.arange(N) / SR % bt) / bt
 gm = np.array([full(x) for x in np.arange(0, N, 512) / SR]).repeat(512)[:N]
 music = drums + (stabs + bass) * np.where(gm > 0, .35 + .65 * np.minimum(1, ph / .45) ** 1.5, 1.0)
 # ---------- SFX from the user's pack ----------
 sfx = np.zeros(N); end = lambda k, at, g: place(sfx, S[k], at - len(S[k]) / SR, g)   # place so the clip ENDS on `at`
-place(sfx, S['impact2'], 0.0, .8); place(sfx, S['sub_boom'], 0.0, .6)            # 11:47 PM slam
-place(sfx, S['click'], .55, .35)                                                   # moon
-place(sfx, S['pop2'], B['form'], .55); place(sfx, S['click'], B['form'] + .2, .3)  # lead card + brackets
-place(sfx, S['whoosh_b'], B['asleep'] - .2, .35)
-end('riser_short', B['isnt'], .4); place(sfx, S['ding'], B['isnt'], .55)           # SEEAKK awake
-for w in ['import', 'reassign', 'ai', 'mgr', 'logo']: place(sfx, S['whoosh_a'], B[w] - .3, .5)
-for i, k in enumerate(['imp', 'assign', 'fu']): place(sfx, S['bloop'], B[k], .55); place(sfx, S['click'], B[k] + .14, .28)
-tk = B['reassign'] + .3
-while tk < B['next'] - .3: place(sfx, S['click'], tk, .12); tk += .5                # countdown ticks
-place(sfx, S['whoosh_a'], B['next'] - .15, .5); place(sfx, S['pop'], B['next'] + .2, .5)
-place(sfx, S['impact'], B['nowait'], .55)
-end('riser', B['ai'] + .1, .35); place(sfx, S['ding'], B['ai'] + .45, .4)          # AI reveal
-place(sfx, S['typing'][:int(1.0 * SR)], B['ask'], .25); place(sfx, S['pop2'], B['ask'] + 1.1, .4)
-place(sfx, S['pop'], B['voice'] - .2, .45); place(sfx, S['typing'][:int(1.2 * SR)], B['voice'] + .3, .18)
-place(sfx, S['ding'], B['does'], .5)
-place(sfx, S['typing'][:int(1.1 * SR)], B['q'], .25)
-for k in ['calls', 'leads', 'fus']: place(sfx, S['blips_up'][:int(.9 * SR)], B[k] - .1, .22)
-place(sfx, S['whoosh_b'], B['every'] - .1, .35)
-for k in ['yesterday', 'range']: place(sfx, S['click'], B[k], .45)
+place(sfx, S['pop2'], 0.0, .5); place(sfx, S['impact2'], .35, .7); place(sfx, S['sub_boom'], .35, .45)   # phone + giant ?
+place(sfx, S['click'], B['know'], .45); place(sfx, S['pop'], B['know'] + .1, .4)                       # padlock + brackets
+for w in ['problem', 'connect', 'thread', 'welcome', 'tpl', 'all', 'logo']: place(sfx, S['whoosh_a'], B[w] - .3, .5)
+place(sfx, S['whoosh_b'], B['gone'], .45); place(sfx, S['whoosh_a'], B['gone2'], .35); place(sfx, S['pop'], B['gone2'] + .3, .45)
+place(sfx, S['bloop'], B['connect'] + .1, .5); place(sfx, S['bloop'], B['api'] - .2, .5); place(sfx, S['blips_up'][:int(1.0 * SR)], B['api'], .22); place(sfx, S['ding'], B['api'] + .5, .5)
+for i in range(3): place(sfx, S['pop2'], B['msgs'] + i * .45, .4)
+place(sfx, S['typing'][:int(1.1 * SR)], B['send'], .25); place(sfx, S['click'], B['sendgo'] - .05, .5); place(sfx, S['pop'], B['sendgo'], .45); place(sfx, S['ding'], B['sendgo'] + .6, .3)
+place(sfx, S['pop2'], B['welcome'], .5); place(sfx, S['impact'], B['auto'] - .3, .45); place(sfx, S['ding'], B['auto'], .5)
+for k in ['fur', 'svc']: place(sfx, S['click'], B[k], .5)
+place(sfx, S['bloop'], B['tplauto'], .5)
+place(sfx, S['whoosh_b'], B['all'] + .3, .3); place(sfx, S['click'], B['mgrsee'], .4)
 place(sfx, S['sub_boom'], B['logo'], .5); place(sfx, S['ding'], B['logo'] + .95, .35)
 place(sfx, S['click'], B['dm'] - .1, .55); place(sfx, S['pop2'], B['dm'], .5)
 # ---------- duck + master (voice untouched) ----------
