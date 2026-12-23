@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>SEEAKK Reel 008 ML · Loss of Business</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.otf); font-weight: 600; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Bold.otf); font-weight: 700; }
+@font-face { font-family: Inter; src: url(fonts/Inter-ExtraBold.otf); font-weight: 800; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Black.otf); font-weight: 900; }
+@font-face { font-family: SerifI; src: url(fonts/LiberationSerif-Italic.ttf); }
+@font-face { font-family: Anek; src: url(fonts/anek-600-malayalam.woff2) format('woff2'); font-weight: 600; unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832; }
+@font-face { font-family: Anek; src: url(fonts/anek-600-latin.woff2) format('woff2'); font-weight: 600; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Anek; src: url(fonts/anek-800-malayalam.woff2) format('woff2'); font-weight: 800; unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832; }
+@font-face { font-family: Anek; src: url(fonts/anek-800-latin.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root { --o: #007232; --o2: #4CB424; --ink: #0E0F12; --g: #6B7280; --bg: #FAFAF7; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: Inter, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#frame { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+#bgc { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.scene { position: absolute; inset: 0; opacity: 0; display: none; will-change: transform, opacity, filter; }
+.abs { position: absolute; }
+.soft { outline: 1px solid transparent; backface-visibility: hidden; }
+.bracket { position: absolute; width: 86px; height: 86px; border: 0 solid var(--o); }
+.pill { display: inline-flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px; font: 800 38px Inter; white-space: nowrap; }
+.pill.f { background: var(--o); color: #fff; box-shadow: 0 14px 34px rgba(0,114,50,.28); }
+.pill.o { background: #fff; color: var(--ink); border: 4px solid var(--ink); }
+.card { position: absolute; background: #fff; border-radius: 44px; box-shadow: 0 50px 100px rgba(14,15,18,.14), 0 12px 30px rgba(14,15,18,.08); }
+.lbl { font: 700 26px Inter; letter-spacing: .22em; color: var(--g); text-transform: uppercase; }
+.note { left: 0; width: 1080px; text-align: center; font: 600 24px Inter; color: #9A9EA6; letter-spacing: .04em; }
+.av { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 800 40px Inter; color: #fff; flex-shrink: 0; }
+.row { display: flex; align-items: center; gap: 26px; }
+.hex { position: absolute; width: 170px; height: 188px; }
+.node { position: absolute; left: 300px; width: 680px; height: 150px; padding: 26px 34px; border-radius: 34px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); }
+.node .t { font: 900 44px Inter; letter-spacing: -.02em; } .node .s { font: 600 28px Inter; color: var(--g); margin-top: 8px; }
+.col { position: absolute; top: 300px; width: 440px; height: 330px; border-radius: 36px; border: 4px dashed #D3D5CC; }
+.col .h { position: absolute; left: 26px; top: 22px; display: flex; align-items: center; gap: 16px; font: 900 40px Inter; }
+.panel { position: absolute; left: 90px; top: 230px; width: 900px; height: 1080px; border-radius: 48px; background: #fff; box-shadow: 0 50px 100px rgba(14,15,18,.14); overflow: hidden; }
+.ph { height: 140px; background: #F1F2EE; display: flex; align-items: center; gap: 22px; padding: 0 38px; }
+.bub { position: absolute; max-width: 700px; padding: 26px 32px; border-radius: 34px; font: 700 36px/1.32 Inter; }
+.bub.u { right: 38px; background: var(--o); color: #fff; border-bottom-right-radius: 10px; }
+.bub.a { left: 38px; background: #F1F2EE; color: var(--ink); border-bottom-left-radius: 10px; }
+.stat { position: absolute; top: 300px; width: 250px; height: 190px; border-radius: 30px; background: #F6F7F3; padding: 24px 26px; }
+.stat b { display: block; font: 900 84px/1 Inter; letter-spacing: -.03em; color: var(--o); } .stat span { font: 700 26px Inter; color: var(--g); }
+.act { position: absolute; left: 40px; width: 820px; height: 92px; display: flex; align-items: center; gap: 22px; font: 700 32px Inter; border-bottom: 3px solid #EEEFEA; }
+.act i { font-style: normal; font: 800 28px Inter; color: var(--o); width: 110px; }
+#cap { position: absolute; left: 60px; right: 60px; top: 1420px; height: 230px; display: flex; align-items: center; justify-content: center; text-align: center; }
+#cap .line { font: 800 66px/1.26 Anek; padding: 18px 36px; border-radius: 30px; letter-spacing: -.01em; color: var(--ink); }
+#cap .w { display: inline-block; margin: 0 .12em; will-change: transform, opacity, filter; }
+#cap .hi { color: var(--o); }
+#cap .lat.hi { font-family: SerifI; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+
+.phone { position: absolute; border-radius: 64px; background: #0E0F12; box-shadow: 0 50px 100px rgba(14,15,18,.25); }
+.phone .scr { position: absolute; inset: 18px; border-radius: 48px; background: #F4F5F1; overflow: hidden; }
+.mb { position: absolute; max-width: 600px; padding: 22px 28px; border-radius: 30px; font: 700 34px/1.3 Inter; }
+.mb.l { left: 34px; background: #F1F2EE; border-bottom-left-radius: 8px; }
+.mb.r { right: 34px; background: #E3F3E8; border-bottom-right-radius: 8px; }
+.mb small { display: block; font: 800 22px Inter; color: #007232; margin-bottom: 4px; letter-spacing: .04em; }
+.mb .tm { display: block; text-align: right; font: 700 20px Inter; color: #8B9098; margin-top: 6px; }
+.tpl { position: absolute; left: 110px; width: 860px; height: 170px; border-radius: 36px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); padding: 28px 34px; }
+.tpl .t { font: 900 44px Inter; } .tpl .s { font: 600 26px Inter; color: #6B7280; margin-top: 8px; width: 560px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sw { position: absolute; right: 34px; top: 52px; width: 140px; height: 72px; border-radius: 36px; background: #DCDDD5; }
+.sw i { position: absolute; top: 8px; left: 8px; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+.ibx { position: absolute; left: 40px; width: 820px; height: 120px; display: flex; align-items: center; gap: 22px; border-bottom: 3px solid #EEEFEA; }
+.ibx .n { font: 900 34px Inter; } .ibx .m { font: 600 26px Inter; color: #6B7280; margin-top: 4px; white-space: nowrap; width: 520px; overflow: hidden; text-overflow: ellipsis; }
+.ibx .st { margin-left: auto; font: 800 22px Inter; color: #007232; background: #E8F3EC; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+
+.stg { position: absolute; top: 470px; width: 210px; height: 120px; border-radius: 30px; background: #fff; border: 4px solid #0E0F12; display: grid; place-items: center; font: 900 34px Inter; }
+.lim { position: absolute; top: 620px; padding: 8px 18px; border-radius: 999px; background: #F1F2EE; font: 800 26px Inter; color: #0E0F12; white-space: nowrap; }
+.opt { display: inline-block; margin: 0 14px 18px 0; padding: 18px 30px; border-radius: 999px; border: 4px solid #DCDDD5; font: 800 34px Inter; background: #fff; }
+.bar { position: absolute; left: 60px; height: 74px; border-radius: 20px; background: #007232; }
+.bl { position: absolute; left: 60px; font: 800 30px Inter; }
+.bv { position: absolute; font: 900 34px Inter; color: #007232; }
+.tab { display: inline-block; padding: 12px 22px; border-radius: 999px; font: 800 26px Inter; color: #6B7280; margin-right: 10px; border: 3px solid transparent; }
+.tab.on { color: #fff; background: #0E0F12; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <canvas id="bgc" width="540" height="960"></canvas>
+
+  <div class="scene" id="s1">
+    <div id="fall"></div>
+    <div class="abs soft" id="cnt" style="left:0;width:1080px;top:560px;text-align:center;font:900 320px/1 Inter;letter-spacing:-.05em;color:#0E0F12">0</div>
+    <div class="abs lbl" id="cntL" style="left:0;width:1080px;top:900px;text-align:center;font-size:34px;color:#0E0F12">Leads lost this month</div>
+    <div class="abs note" id="cntI" style="top:960px">Illustrative</div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div id="exc"></div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="abs soft" id="rl" style="left:0;width:1080px;top:600px;text-align:center;font:800 190px/1.1 Anek;color:#007232">ശരിക്കും?</div>
+    <svg class="abs" id="mag" style="left:700px;top:430px" width="220" height="220" viewBox="0 0 220 220"><circle cx="90" cy="90" r="62" fill="none" stroke="#0E0F12" stroke-width="16"/><path d="M136 136 L200 200" stroke="#0E0F12" stroke-width="22" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="abs lbl" style="left:0;width:1080px;top:330px;text-align:center">Example limits · set your own</div>
+    <div class="stg" style="left:30px">Lead</div><div class="stg" style="left:290px">Qualified</div><div class="stg" style="left:550px">Potential</div><div class="stg" style="left:810px;border-color:#007232;color:#007232">Won</div>
+    <div class="lim" id="l1" style="left:170px">⏱ 20 days</div><div class="lim" id="l2" style="left:430px">⏱ 30 days</div>
+    <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><path d="M240 530 H290 M500 530 H550 M760 530 H810" stroke="#0E0F12" stroke-width="6" stroke-linecap="round"/></svg>
+    <svg class="abs" id="tmr" style="left:455px;top:700px" width="170" height="170" viewBox="-85 -85 170 170"><circle r="68" fill="#fff" stroke="#E7E7E2" stroke-width="14"/><circle id="tA" r="68" fill="none" stroke="#0E0F12" stroke-width="14" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="427"/><text id="tT" y="14" text-anchor="middle" style="font:900 40px Inter">30d</text></svg>
+    <div class="abs av" id="tok" style="left:350px;top:395px;width:90px;height:90px;font-size:38px;background:#007232;box-shadow:0 10px 24px rgba(0,0,0,.2)">P</div>
+    <div class="abs" id="bin" style="left:340px;top:1000px;width:400px;height:200px;border-radius:30px;background:#0E0F12;color:#fff;display:grid;place-items:center;text-align:center;font:900 40px/1.15 Inter">LOB<br><span style="font:700 26px Inter;color:#FF6B5E;letter-spacing:.1em">LOSS OF BUSINESS</span></div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="card soft" id="dlg" style="left:90px;top:300px;width:900px;height:820px;padding:50px 54px">
+      <div style="font:900 50px Inter">Close as Loss of Business</div>
+      <div style="font:600 28px Inter;color:#6B7280;margin-top:8px">Priya · Interiors enquiry · Qualified</div>
+      <div style="margin-top:56px;font:800 32px Inter">Reason <span style="color:#E5483B">*</span> <span id="req" style="font:800 22px Inter;color:#E5483B;letter-spacing:.12em;margin-left:10px">REQUIRED</span></div>
+      <div style="margin-top:24px"><span class="opt" id="o0">Price high</span><span class="opt" id="o1">Competition</span><span class="opt" id="o2">Inefficiency</span><span class="opt" id="o3">Other</span></div>
+      <div class="abs" id="save" style="right:54px;bottom:50px;padding:22px 54px;border-radius:999px;background:#DCDDD5;color:#fff;font:900 36px Inter">Save</div>
+    </div>
+    <div class="abs note" style="top:1150px">Concept illustration · reasons from the SEEAKK deck</div>
+  </div>
+
+  <div class="scene" id="s6">
+    <svg class="abs" id="box" style="left:290px;top:420px;overflow:visible" width="500" height="520" viewBox="0 0 500 520">
+      <g id="rays" opacity="0"><path d="M250 170 L90 -60 L410 -60Z" fill="#4CB424" opacity=".25"/><path d="M250 170 L170 -80 L330 -80Z" fill="#4CB424" opacity=".35"/></g>
+      <path d="M60 230 L250 320 L440 230 L440 450 L250 520 L60 450Z" fill="#0E0F12"/><path d="M250 320 L250 520" stroke="#2A2C31" stroke-width="6"/>
+      <g id="lid"><path d="M60 230 L250 140 L440 230 L250 320Z" fill="#2A2C31" stroke="#0E0F12" stroke-width="6"/></g>
+    </svg>
+    <div class="abs" id="bbT" style="left:0;width:1080px;top:1020px;text-align:center;font:900 92px/1 Inter;letter-spacing:-.03em">Black Box <span style="font:400 1.15em SerifI;color:#007232">Analysis</span></div>
+  </div>
+
+  <div class="scene" id="s7">
+    <div class="panel soft" id="an" style="height:1020px">
+      <div class="ph"><div class="av" style="width:80px;height:80px;font-size:34px;background:#0E0F12">M</div><div><div style="font:900 42px Inter">Loss of Business</div><div style="font:600 26px Inter;color:#6B7280">Manager view · this quarter</div></div></div>
+      <div style="position:absolute;left:40px;top:170px"><span class="tab" id="tb0">By stage</span><span class="tab" id="tb1">By salesperson</span><span class="tab" id="tb2">By reason</span></div>
+      <div id="bars"></div>
+      <div class="abs lbl" style="left:60px;bottom:40px;font-size:22px">Illustrative numbers</div>
+    </div>
+  </div>
+
+  <div class="scene" id="s8">
+    <div class="abs" id="k1" style="left:0;width:1080px;top:600px;text-align:center;font:800 76px/1.2 Anek">Lead നഷ്ടപ്പെടുന്നത്<br>നിർത്താൻ,</div>
+    <div class="abs" id="k2" style="left:0;width:1080px;top:830px;text-align:center;font:800 104px/1.2 Anek;color:#007232">ആദ്യം കാരണം<br>അറിയണം.</div>
+    <svg class="abs" style="left:240px;top:1095px;overflow:visible" width="600" height="40"><path id="kU" d="M8 26 C 180 10 420 8 592 22" fill="none" stroke="#4CB424" stroke-width="12" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="scene" id="s9">
+    <div class="abs" id="logoWrap" style="left:0;width:1080px;top:560px;height:240px;overflow:hidden"><img id="logoImg" src="assets/logo.png" style="display:block;width:680px;margin:0 auto"></div>
+    <div class="abs" id="tg1" style="left:0;width:1080px;top:880px;text-align:center;font:800 64px Inter;letter-spacing:-.025em;color:#5B606B">From Sales Targets</div>
+    <div class="abs" id="tg2" style="left:0;width:1080px;top:965px;text-align:center;font:800 64px Inter;letter-spacing:-.025em">to Sales <span id="exe" style="color:#007232;font-family:SerifI;font-weight:400;font-size:1.15em">Execution.</span></div>
+    <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><path id="underP" fill="none" stroke="#4CB424" stroke-width="10" stroke-linecap="round"/></svg>
+    <div class="abs pill f soft" id="dm" style="left:0;top:1180px;font-size:58px;padding:24px 52px">DM “DEMO”</div>
+    <svg class="abs" id="cursor" style="left:0;top:0" width="70" height="90" viewBox="0 0 70 90"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#fff" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="scene" id="cv">
+    <div class="abs" style="left:0;width:1080px;top:290px;text-align:center;font:800 78px/1.25 Anek">Lead നഷ്ടപ്പെട്ടു.<br>കാരണം <span style="color:#007232">"Price"</span> ആണോ?</div>
+    <div class="abs" style="left:110px;top:620px;width:860px;height:560px;border-radius:44px;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.12);padding:46px 50px">
+      <div style="font:900 40px Inter">Lost leads · by reason</div><div class="lbl" style="font-size:20px;margin-top:6px">Illustrative numbers</div>
+      <div style="margin-top:40px;font:800 30px Inter">Inefficiency</div><div style="height:58px;width:600px;border-radius:16px;background:#007232;margin-top:10px"></div>
+      <div style="margin-top:24px;font:800 30px Inter">Competition</div><div style="height:58px;width:400px;border-radius:16px;background:#4CB424;margin-top:10px"></div>
+      <div style="margin-top:24px;font:800 30px Inter">Price high</div><div style="height:58px;width:300px;border-radius:16px;background:#9A9EA6;margin-top:10px"></div>
+    </div>
+    <div class="abs pill f" style="left:50%;transform:translateX(-50%);top:1250px;font-size:42px">Black Box Analysis</div>
+    <div class="card" style="left:330px;top:1450px;width:420px;height:140px;border-radius:70px;display:grid;place-items:center"><img src="assets/logo.png" style="width:310px;display:block"></div>
+  </div>
+
+  <div id="cap"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eo = (k) => 1 - Math.pow(1 - k, 3), e5 = (k) => 1 - Math.pow(1 - k, 5), eio = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eioq = (k) => k < .5 ? 16 * k ** 5 : 1 - Math.pow(-2 * k + 2, 5) / 2;
+const spring = (k, z = .5, f = 2) => k <= 0 ? 0 : k >= 3 ? 1 : 1 - Math.exp(-6 * z * k) * Math.cos(f * Math.PI * k);
+const sp = (t, at, dur = .65) => spring(Math.max(0, t - at) / dur);
+function sty(el, o) { if (typeof el === 'string') el = $(el); for (const k in o) el.style[k] = o[k]; }
+let TL, B, CAPS;
+function scene(id, t, a, b, din = .42, dout = .38) {
+  const el = $(id);
+  if (t < a - .02 || t > b + .02) { el.style.display = 'none'; return 0; }
+  const i = eioq(seg(t, a - .02, a + din)), o = eioq(seg(t, b - dout, b + .02));
+  const x = (1 - i) * 900 - o * 900, v = Math.min(i, 1 - o), sm = Math.abs((1 - i) * i * 4 + o * (1 - o) * 4);
+  el.style.display = 'block'; el.style.opacity = clamp(v * 1.6);
+  el.style.transform = `translateX(${x}px) scaleX(${1 + sm * .12})`; el.style.filter = sm > .02 ? `blur(${sm * 12}px)` : 'none';
+  return 1;
+}
+const brackets = () => [['left', 'top'], ['right', 'top'], ['left', 'bottom'], ['right', 'bottom']].map(([a, b]) =>
+  `<div class="bracket" style="${a}:0;${b}:0;border-${a}-width:9px;border-${b}-width:9px;border-${b}-${a}-radius:26px"></div>`).join('');
+function setVF(id, x, y, w, h) { const el = $(id); sty(el, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); if (!el.innerHTML) el.innerHTML = brackets(); }
+const draw = (p, k, len) => { p.style.strokeDasharray = len; p.style.strokeDashoffset = len * (1 - clamp(k)); };
+const pop = (el, k, from = .5) => sty(el, { opacity: clamp(k * 1.5), transform: `scale(${lerp(from, 1, k)})` });
+const center = (id, top) => { const el = $(id); el.style.top = top + 'px'; el.style.left = (540 - el.offsetWidth / 2) + 'px'; };
+const typed = (el, text, t, a, cps = 26) => { const n = clamp((t - a) * cps / Math.max(1, text.length)) * text.length; el.textContent = text.slice(0, Math.floor(n)); };
+const bg = $('bgc').getContext('2d');
+function drawBG(t) {
+  bg.fillStyle = '#FAFAF7'; bg.fillRect(0, 0, 540, 960);
+  const rings = [[70, 60, 210, .0], [520, 880, 250, 1.4], [480, 120, 150, 2.6], [40, 820, 170, 3.3]];
+  bg.save(); bg.filter = 'blur(10px)';
+  rings.forEach(([x, y, r, ph], i) => { const a = t * .25 + ph; bg.strokeStyle = `rgba(0,114,50,${.08 + .03 * Math.sin(t + i)})`; bg.lineWidth = 34;
+    bg.beginPath(); bg.arc(x + 14 * Math.sin(t * .3 + i), y + 10 * Math.cos(t * .27 + i), r, a, a + Math.PI * 1.15); bg.stroke(); });
+  bg.restore();
+}
+let capIdx = -1;
+function buildCap(i) {
+  const box = $('cap'); box.innerHTML = ''; const c = CAPS[i]; if (!c) return;
+  const line = document.createElement('div'); line.className = 'line';
+  c.words = c.t.split(/\s+/).map((w) => { const s = document.createElement('span'); const hi = w.startsWith('*'); const txt = w.replace('*', ''), lat = /^[A-Za-z“]/.test(txt) && !/-/.test(txt); s.className = 'w' + (hi ? ' hi' : '') + (lat ? ' lat' : ''); s.textContent = txt; line.appendChild(s); return s; });
+  box.appendChild(line);
+}
+function drawCap(t) {
+  const hide = t >= B.logo - .05 && t < B.cta - .05;
+  const i = hide ? -1 : CAPS.findIndex((c) => t >= c.s - .04 && t < c.e); if (i !== capIdx) { capIdx = i; buildCap(i); }
+  if (i < 0) return; const c = CAPS[i], n = c.words.length, span = Math.min(c.e - c.s, .2 + n * .17), out = 1 - seg(t, c.e - .1, c.e);
+  const plate = t >= B.stage && t < B.stop, ln = $('cap').firstChild;
+  if (ln) { ln.style.background = plate ? 'rgba(250,250,247,.95)' : 'transparent'; ln.style.boxShadow = plate ? '0 18px 44px rgba(0,0,0,.12)' : 'none'; }
+  c.words.forEach((w, j) => { const at = c.s + j / Math.max(1, n) * span * .7, k = sp(t, at, .5), b = 1 - eo(seg(t, at, at + .25));
+    w.style.opacity = clamp(k * 1.5) * out; w.style.transform = `translateY(${(1 - k) * 26}px)`; w.style.filter = b > .01 ? `blur(${b * 12}px)` : 'none'; });
+}
+
+const TABS = [
+  [['Lead → Qualified', 58], ['Qualified → Potential', 42]],
+  [['Rahul', 12], ['Anu', 7], ['Sana', 4]],
+  [['Inefficiency', 46], ['Competition', 31], ['Price high', 23]],
+];
+function buildStatic() {
+  $('fall').innerHTML = [0, 1, 2, 3, 4].map((i) => `<div class="card fl" style="left:${120 + i * 170}px;top:200px;width:200px;height:120px;border-radius:24px;padding:20px 22px"><div style="font:900 28px Inter">Lead</div><div style="font:600 20px Inter;color:#9A9EA6">enquiry</div></div>`).join('');
+  $('exc').innerHTML = [['R', 210, '#007232'], ['A', 540, '#0E0F12'], ['S', 870, '#6B7280']].map(([a, x, c], i) => `<div class="abs" style="left:${x - 60}px;top:930px"><div class="av" style="width:120px;height:120px;font-size:52px;background:${c}">${a}</div></div>
+    <div class="mb ${i === 1 ? 'r' : 'l'} ex" style="position:absolute;${i === 1 ? 'right:auto;' : ''}left:${x - 135}px;top:${700 - (i % 2) * 120}px;max-width:none;white-space:nowrap;font-size:32px">“Price is high.”</div>`).join('');
+  $('bars').innerHTML = [0, 1, 2].map((i) => `<div class="bl" id="bl${i}" style="top:${320 + i * 220}px"></div><div class="bar" id="br${i}" style="top:${370 + i * 220}px"></div><div class="bv" id="bv${i}" style="top:${385 + i * 220}px"></div>`).join('');
+}
+function render(t) {
+  drawBG(t);
+  if (scene('s1', t, -1, B.excuse, .1, .38)) {
+    const k = e5(seg(t, .1, B.excuse - .6)); $('cnt').textContent = Math.round(37 * k);
+    const s = e5(seg(t, 0, .7)); sty('cnt', { transform: `scale(${lerp(1.8, 1, s)})`, filter: s < .98 ? `blur(${(1 - s) * 12}px)` : 'none', opacity: clamp(.6 + s * 2) });
+    pop($('cntL'), sp(t, .6, .5), .6); sty('cntI', { opacity: seg(t, 1.0, 1.4) });
+    [...$('fall').children].forEach((c, i) => { const f = seg(t, .2 + i * .35, 1.6 + i * .35); c.style.opacity = 1 - f; c.style.transform = `translateY(${f * f * 900}px) rotate(${(i % 2 ? 1 : -1) * f * 40}deg)`; c.style.filter = f > .05 ? 'grayscale(1)' : 'none'; });
+  }
+  if (scene('s2', t, B.excuse, B.really)) {
+    [...$('exc').querySelectorAll('.av')].forEach((a, i) => pop(a, sp(t, B.excuse + .1 + i * .12, .5), .4));
+    [...$('exc').querySelectorAll('.ex')].forEach((b, i) => { const k = sp(t, B.price + i * .25, .5); sty(b, { opacity: clamp(k * 1.5), transform: `translateY(${(1 - k) * 40}px) scale(${lerp(.6, 1, k)})` }); });
+  }
+  if (scene('s3', t, B.really, B.stage)) {
+    const r = e5(seg(t, B.really + .1, B.really + .8)); sty('rl', { opacity: clamp(r * 3), transform: `scale(${lerp(2.2, 1, r)})`, filter: r < .98 ? `blur(${(1 - r) * 14}px)` : 'none' });
+    const m = sp(t, B.really + .5, .6); sty('mag', { opacity: clamp(m * 1.5), transform: `translate(${Math.sin(t * 3) * 14}px, ${Math.cos(t * 2.4) * 10}px) scale(${lerp(.3, 1, m)})` });
+  }
+  if (scene('s4', t, B.stage, B.reason)) {
+    pop($('l1'), sp(t, B.limit, .5), .4); pop($('l2'), sp(t, B.limit + .2, .5), .4);
+    const tk = seg(t, B.limit + .4, B.lob - .1), lost = t >= B.lob;
+    $('tA').style.strokeDashoffset = 427 * tk; $('tT').textContent = lost ? '0d' : Math.max(0, Math.round(30 * (1 - tk))) + 'd'; $('tA').style.stroke = lost ? '#E5483B' : '#0E0F12';
+    const mv = eio(seg(t, B.stage + .3, B.limit)); const dr = eio(seg(t, B.lob, B.lob + .6));
+    sty('tok', { left: lerp(85, 350, mv) + 'px', top: (395 + dr * 640) + 'px', background: lost ? '#9A9EA6' : '#007232', transform: `scale(${1 - .3 * dr}) rotate(${dr * 30}deg)` });
+    pop($('tmr'), sp(t, B.limit + .3, .5), .5);
+    pop($('bin'), sp(t, B.lob - .4, .5), .6);
+  }
+  if (scene('s5', t, B.reason, B.box)) {
+    const p = sp(t, B.reason, .6); sty('dlg', { transform: `translateY(${(1 - p) * 100}px) scale(${lerp(.9, 1, p)})` });
+    sty('req', { opacity: .55 + .45 * Math.sin(t * 6) });
+    const at = [B.r0, B.r1, B.r2];
+    [0, 1, 2, 3].forEach((i) => { const o = $('o' + i), hl = i < 3 && t >= at[i] && (i === 2 || t < at[i + 1]);
+      const sel = i === 2 && t >= B.r2 + .4; o.style.borderColor = hl || sel ? '#007232' : '#DCDDD5'; o.style.background = sel ? '#007232' : hl ? '#E8F3EC' : '#fff'; o.style.color = sel ? '#fff' : '#0E0F12';
+      o.style.transform = `scale(${hl ? 1.06 : 1})`; });
+    sty('save', { background: t >= B.r2 + .4 ? '#007232' : '#DCDDD5' });
+  }
+  if (scene('s6', t, B.box, B.mgr)) {
+    const o = eio(seg(t, B.box + .3, B.box + 1.0));
+    $('lid').setAttribute('transform', `translate(${o * 40} ${-o * 150}) rotate(${-o * 18} 250 230)`); $('rays').setAttribute('opacity', o);
+    const b = sp(t, B.box + .1, .6); sty('box', { transform: `scale(${lerp(.6, 1, b)}) translateY(${Math.sin(t * 2) * 6}px)` });
+    const tt = sp(t, B.box + .6, .55); sty('bbT', { opacity: clamp(tt * 1.5), transform: `translateY(${(1 - tt) * 40}px)` });
+  }
+  if (scene('s7', t, B.mgr, B.stop)) {
+    const p = sp(t, B.mgr, .7); sty('an', { transform: `translateY(${(1 - p) * 100}px) scale(${lerp(.88, 1, p)})` });
+    const tab = t < B.byperson ? 0 : t < B.byreason ? 1 : 2, t0 = [B.mgr, B.byperson, B.byreason][tab];
+    [0, 1, 2].forEach((i) => { $('tb' + i).className = 'tab' + (i === tab ? ' on' : ''); });
+    const rows = TABS[tab], mx = Math.max(...rows.map((r) => r[1]));
+    [0, 1, 2].forEach((i) => { const r = rows[i], k = e5(seg(t, t0 + .2 + i * .12, t0 + .9 + i * .12));
+      $('bl' + i).textContent = r ? r[0] : ''; $('br' + i).style.width = r ? (k * 620 * r[1] / mx) + 'px' : '0px';
+      $('br' + i).style.background = tab === 2 && i === 0 ? '#007232' : tab === 2 && i === 2 ? '#9A9EA6' : '#4CB424';
+      $('bv' + i).textContent = r ? (tab === 1 ? Math.round(r[1] * k) : Math.round(r[1] * k) + '%') : ''; $('bv' + i).style.left = (80 + k * 620 * (r ? r[1] / mx : 0)) + 'px'; });
+  }
+  if (scene('s8', t, B.stop, B.logo)) {
+    const a = sp(t, B.stop + .1, .55), b = sp(t, B.first - .1, .6);
+    sty('k1', { opacity: clamp(a * 1.5), transform: `translateY(${(1 - a) * 40}px)`, filter: a < .9 ? `blur(${(1 - clamp(a)) * 12}px)` : 'none' });
+    sty('k2', { opacity: clamp(b * 1.5), transform: `scale(${lerp(1.3, 1, e5(seg(t, B.first - .1, B.first + .5)))})`, filter: b < .9 ? `blur(${(1 - clamp(b)) * 14}px)` : 'none' });
+    draw($('kU'), eio(seg(t, B.first + .5, B.first + 1.0)), 620);
+  }
+  if (scene('s9', t, B.logo, 99, .45, .1)) {
+    const w = e5(seg(t, B.logo + .1, B.logo + .9));
+    sty('logoWrap', { clipPath: `inset(0 ${(1 - clamp(w * 1.3)) * 100}% 0 0)`, transform: `translateY(${(1 - w) * 30 - eio(seg(t, B.tagline_1 - .3, B.tagline_1 + .5)) * 60}px)`, filter: w < .97 ? `blur(${(1 - w) * 10}px)` : 'none' });
+    const a = sp(t, B.tagline_1, .6), b = sp(t, B.tagline_2, .6);
+    sty('tg1', { opacity: clamp(a * 1.4), transform: `translateY(${(1 - a) * 36}px)`, filter: a < .95 ? `blur(${(1 - clamp(a)) * 10}px)` : 'none' });
+    sty('tg2', { opacity: clamp(b * 1.4), transform: `translateY(${(1 - b) * 36}px)`, filter: b < .95 ? `blur(${(1 - clamp(b)) * 10}px)` : 'none' });
+    const e = $('exe').getBoundingClientRect(), fr = $('frame').getBoundingClientRect(), sx = 1080 / fr.width;
+    const ux = (e.left - fr.left) * sx, uw = e.width * sx, uy = (e.bottom - fr.top) * sx - 4;
+    $('underP').setAttribute('d', `M${ux} ${uy} C ${ux + uw * .3} ${uy - 12} ${ux + uw * .7} ${uy - 14} ${ux + uw} ${uy - 4}`); draw($('underP'), eio(seg(t, B.tagline_2 + .45, B.tagline_2 + .95)), uw + 40);
+    center('dm', 1180); pop($('dm'), sp(t, B.dm - .05, .55), .4);
+    const cu = eio(seg(t, B.dm - .6, B.dm - .1)); sty('cursor', { opacity: seg(t, B.dm - .6, B.dm - .4) * (1 - seg(t, B.dm + .9, B.dm + 1.2)), transform: `translate(${lerp(980, 700, cu)}px, ${lerp(1500, 1250, cu)}px) scale(${t > B.dm - .1 && t < B.dm + .05 ? .85 : 1})` });
+  }
+  drawCap(t);
+}
+async function init() {
+  TL = await (await fetch('timeline.json')).json(); B = TL.beats; CAPS = TL.captions;
+  buildStatic();
+  await document.fonts.load('800 66px Anek', 'മലയാളം Lead'); await document.fonts.load('400 66px SerifI', 'Lead'); await document.fonts.load('900 100px Inter'); await document.fonts.ready;
+  await new Promise((r) => { const i = $('logoImg'); if (i.complete) r(); else { i.onload = r; i.onerror = r; } });
+  window.READY = true;
+  if (!/capture/.test(location.search)) { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % TL.duration); requestAnimationFrame(loop); }; loop(); }
+}
+window.renderAt = (t) => render(t);
+window.renderCover = () => { drawBG(2); document.querySelectorAll('.scene').forEach((e) => (e.style.display = 'none')); $('cap').innerHTML = '';
+  sty($('cv'), { display: 'block', opacity: 1, transform: 'none', filter: 'none' }); };
+init();
+</script>
+</body>
+</html>
