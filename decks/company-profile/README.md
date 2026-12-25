@@ -1,6 +1,6 @@
 # SEEAKK Company Profile (first-touch brochure for new leads)
 
-`SEEAKK-Company-Profile.pdf`: 8 A4 pages, vector text (Glacial Indifference + Barlow Semi Condensed), logo taken
+`SEEAKK-Company-Profile.pdf`: 9 A4 pages, vector text (Glacial Indifference + Barlow Semi Condensed), logo taken
 from the Lead Performance Dynamics deck. Rebuild: `cd source && node topdf.cjs profile.html ../SEEAKK-Company-Profile.pdf`.
 
 1. Cover: "Leads are the oxygen of business. SEEAKK makes them perform."
@@ -8,9 +8,14 @@ from the Lead Performance Dynamics deck. Rebuild: `cd source && node topdf.cjs p
 3. How it works: lead → owner → follow-up → outcome → stage → approval/LOB → revenue → manager view
 4. SEEAKK vs a traditional CRM (9-row comparison, fair-claim footnote)
 5. Ten key features
-6. Spotlight: lead automation + AI assistant (illustrative screen)
-7. Spotlight: WhatsApp API + Loss of Business / Black Box Analysis (illustrative)
-8. Why SEEAKK (5 differentiators) + next step: Book a SEEAKK demo · Instagram @seeakk.lpe · seeakk.com (checked: loads)
+6. Automation: "Your sales workflow on autopilot. Run it from anywhere." (a day while the owner is away, illustrative)
+7. "A sales head on duty, 24 × 7": 8 daily sales-head duties and how SEEAKK handles each, plus the AI assistant report
+8. Spotlight: WhatsApp API + Loss of Business / Black Box Analysis (illustrative)
+9. Why SEEAKK (5 differentiators) + "Book a 20-minute demo": WhatsApp/call +91 86063 00137, Instagram @seeakk.lpe,
+   seeakk.com, QR code to WhatsApp with a pre-filled demo request (decoded and checked from the PDF)
+
+Contact details come from seeakk.com (its only published channels). Every page footer repeats the WhatsApp number and site.
+The "sales head" page frames SEEAKK as doing the routine checking so managers can coach; it does not claim to replace them.
 
 Claims follow the product knowledge file wording, plus the automation, AI assistant and WhatsApp features as described
 by the SEEAKK team in chat. Screens are labelled concept illustrations; numbers are labelled illustrative. The 30-day pilot
