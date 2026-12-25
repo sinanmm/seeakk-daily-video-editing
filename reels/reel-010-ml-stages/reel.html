@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>SEEAKK Reel 010 ML · Stage rules & approvals</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.otf); font-weight: 600; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Bold.otf); font-weight: 700; }
+@font-face { font-family: Inter; src: url(fonts/Inter-ExtraBold.otf); font-weight: 800; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Black.otf); font-weight: 900; }
+@font-face { font-family: SerifI; src: url(fonts/LiberationSerif-Italic.ttf); }
+@font-face { font-family: Anek; src: url(fonts/anek-600-malayalam.woff2) format('woff2'); font-weight: 600; unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832; }
+@font-face { font-family: Anek; src: url(fonts/anek-600-latin.woff2) format('woff2'); font-weight: 600; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Anek; src: url(fonts/anek-800-malayalam.woff2) format('woff2'); font-weight: 800; unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832; }
+@font-face { font-family: Anek; src: url(fonts/anek-800-latin.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root { --o: #007232; --o2: #4CB424; --ink: #0E0F12; --g: #6B7280; --bg: #FAFAF7; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: Inter, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#frame { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+#bgc { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.scene { position: absolute; inset: 0; opacity: 0; display: none; will-change: transform, opacity, filter; }
+.abs { position: absolute; }
+.soft { outline: 1px solid transparent; backface-visibility: hidden; }
+.bracket { position: absolute; width: 86px; height: 86px; border: 0 solid var(--o); }
+.pill { display: inline-flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px; font: 800 38px Inter; white-space: nowrap; }
+.pill.f { background: var(--o); color: #fff; box-shadow: 0 14px 34px rgba(0,114,50,.28); }
+.pill.o { background: #fff; color: var(--ink); border: 4px solid var(--ink); }
+.card { position: absolute; background: #fff; border-radius: 44px; box-shadow: 0 50px 100px rgba(14,15,18,.14), 0 12px 30px rgba(14,15,18,.08); }
+.lbl { font: 700 26px Inter; letter-spacing: .22em; color: var(--g); text-transform: uppercase; }
+.note { left: 0; width: 1080px; text-align: center; font: 600 24px Inter; color: #9A9EA6; letter-spacing: .04em; }
+.av { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 800 40px Inter; color: #fff; flex-shrink: 0; }
+.row { display: flex; align-items: center; gap: 26px; }
+.hex { position: absolute; width: 170px; height: 188px; }
+.node { position: absolute; left: 300px; width: 680px; height: 150px; padding: 26px 34px; border-radius: 34px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); }
+.node .t { font: 900 44px Inter; letter-spacing: -.02em; } .node .s { font: 600 28px Inter; color: var(--g); margin-top: 8px; }
+.col { position: absolute; top: 300px; width: 440px; height: 330px; border-radius: 36px; border: 4px dashed #D3D5CC; }
+.col .h { position: absolute; left: 26px; top: 22px; display: flex; align-items: center; gap: 16px; font: 900 40px Inter; }
+.panel { position: absolute; left: 90px; top: 230px; width: 900px; height: 1080px; border-radius: 48px; background: #fff; box-shadow: 0 50px 100px rgba(14,15,18,.14); overflow: hidden; }
+.ph { height: 140px; background: #F1F2EE; display: flex; align-items: center; gap: 22px; padding: 0 38px; }
+.bub { position: absolute; max-width: 700px; padding: 26px 32px; border-radius: 34px; font: 700 36px/1.32 Inter; }
+.bub.u { right: 38px; background: var(--o); color: #fff; border-bottom-right-radius: 10px; }
+.bub.a { left: 38px; background: #F1F2EE; color: var(--ink); border-bottom-left-radius: 10px; }
+.stat { position: absolute; top: 300px; width: 250px; height: 190px; border-radius: 30px; background: #F6F7F3; padding: 24px 26px; }
+.stat b { display: block; font: 900 84px/1 Inter; letter-spacing: -.03em; color: var(--o); } .stat span { font: 700 26px Inter; color: var(--g); }
+.act { position: absolute; left: 40px; width: 820px; height: 92px; display: flex; align-items: center; gap: 22px; font: 700 32px Inter; border-bottom: 3px solid #EEEFEA; }
+.act i { font-style: normal; font: 800 28px Inter; color: var(--o); width: 110px; }
+#cap { position: absolute; left: 60px; right: 60px; top: 1420px; height: 230px; display: flex; align-items: center; justify-content: center; text-align: center; }
+#cap .line { font: 800 66px/1.26 Anek; padding: 18px 36px; border-radius: 30px; letter-spacing: -.01em; color: var(--ink); }
+#cap .w { display: inline-block; margin: 0 .12em; will-change: transform, opacity, filter; }
+#cap .hi { color: var(--o); }
+#cap .lat.hi { font-family: SerifI; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+
+.phone { position: absolute; border-radius: 64px; background: #0E0F12; box-shadow: 0 50px 100px rgba(14,15,18,.25); }
+.phone .scr { position: absolute; inset: 18px; border-radius: 48px; background: #F4F5F1; overflow: hidden; }
+.mb { position: absolute; max-width: 600px; padding: 22px 28px; border-radius: 30px; font: 700 34px/1.3 Inter; }
+.mb.l { left: 34px; background: #F1F2EE; border-bottom-left-radius: 8px; }
+.mb.r { right: 34px; background: #E3F3E8; border-bottom-right-radius: 8px; }
+.mb small { display: block; font: 800 22px Inter; color: #007232; margin-bottom: 4px; letter-spacing: .04em; }
+.mb .tm { display: block; text-align: right; font: 700 20px Inter; color: #8B9098; margin-top: 6px; }
+.tpl { position: absolute; left: 110px; width: 860px; height: 170px; border-radius: 36px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); padding: 28px 34px; }
+.tpl .t { font: 900 44px Inter; } .tpl .s { font: 600 26px Inter; color: #6B7280; margin-top: 8px; width: 560px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sw { position: absolute; right: 34px; top: 52px; width: 140px; height: 72px; border-radius: 36px; background: #DCDDD5; }
+.sw i { position: absolute; top: 8px; left: 8px; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+.ibx { position: absolute; left: 40px; width: 820px; height: 120px; display: flex; align-items: center; gap: 22px; border-bottom: 3px solid #EEEFEA; }
+.ibx .n { font: 900 34px Inter; } .ibx .m { font: 600 26px Inter; color: #6B7280; margin-top: 4px; white-space: nowrap; width: 520px; overflow: hidden; text-overflow: ellipsis; }
+.ibx .st { margin-left: auto; font: 800 22px Inter; color: #007232; background: #E8F3EC; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+
+.stg { position: absolute; top: 470px; width: 210px; height: 120px; border-radius: 30px; background: #fff; border: 4px solid #0E0F12; display: grid; place-items: center; font: 900 34px Inter; }
+.lim { position: absolute; top: 620px; padding: 8px 18px; border-radius: 999px; background: #F1F2EE; font: 800 26px Inter; color: #0E0F12; white-space: nowrap; }
+.opt { display: inline-block; margin: 0 14px 18px 0; padding: 18px 30px; border-radius: 999px; border: 4px solid #DCDDD5; font: 800 34px Inter; background: #fff; }
+.bar { position: absolute; left: 60px; height: 74px; border-radius: 20px; background: #007232; }
+.bl { position: absolute; left: 60px; font: 800 30px Inter; }
+.bv { position: absolute; font: 900 34px Inter; color: #007232; }
+.tab { display: inline-block; padding: 12px 22px; border-radius: 999px; font: 800 26px Inter; color: #6B7280; margin-right: 10px; border: 3px solid transparent; }
+.tab.on { color: #fff; background: #0E0F12; }
+
+.st { position: absolute; left: 140px; width: 800px; height: 150px; border-radius: 36px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); display: flex; align-items: center; padding: 0 40px; gap: 24px; }
+.st .v { font: 900 84px/1 Inter; letter-spacing: -.03em; color: #007232; min-width: 280px; }
+.st .k { font: 800 36px Inter; }
+.rt { position: absolute; left: 560px; padding: 10px 22px; border-radius: 999px; background: #0E0F12; color: #fff; font: 800 26px Inter; white-space: nowrap; }
+.trow { position: absolute; left: 40px; width: 820px; height: 130px; display: flex; align-items: center; gap: 22px; border-bottom: 3px solid #EEEFEA; }
+.trow .n { font: 900 34px Inter; width: 150px; } .trow .trk { flex: 1; height: 26px; border-radius: 13px; background: #EEEFEA; overflow: hidden; } .trow .trk i { display: block; height: 100%; border-radius: 13px; }
+.trow .tag { font: 800 22px Inter; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+
+.fld { display: flex; align-items: center; justify-content: space-between; height: 108px; border-radius: 26px; border: 4px dashed #C9CBC2; padding: 0 30px; margin-top: 22px; font: 800 36px Inter; }
+.fld .q { font: 900 52px Inter; color: #E5483B; }
+.fld .lab { color: #0E0F12; } .fld .lab b { color: #E5483B; }
+.fld .val { color: #007232; font: 900 36px Inter; opacity: 0; }
+.stg2 { position: absolute; top: 300px; width: 330px; height: 120px; border-radius: 30px; background: #fff; border: 4px solid #0E0F12; display: grid; place-items: center; font: 900 36px Inter; }
+.hrow { position: absolute; left: 40px; width: 820px; height: 120px; display: grid; grid-template-columns: 150px 170px 1fr; align-items: center; border-bottom: 3px solid #EEEFEA; font: 700 30px Inter; }
+.hhd { position: absolute; left: 40px; top: 170px; width: 820px; display: grid; grid-template-columns: 150px 170px 1fr; font: 800 26px Inter; letter-spacing: .12em; color: #6B7280; }
+.hhd span { padding: 8px 12px; border-radius: 999px; justify-self: start; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <canvas id="bgc" width="540" height="960"></canvas>
+
+  <div class="scene" id="s1">
+    <div class="card soft" id="lc" style="left:140px;top:330px;width:800px;height:640px;padding:46px 46px">
+      <div class="row" style="justify-content:space-between"><div><div style="font:900 56px Inter">Priya</div><div style="font:600 30px Inter;color:#6B7280">Interiors enquiry</div></div>
+        <div class="pill" id="hot" style="background:#E5483B;color:#fff;font-size:40px">🔥 HOT</div></div>
+      <div class="fld" id="q1"><span class="lab">Budget</span><span class="q">?</span></div>
+      <div class="fld" id="q2"><span class="lab">Decision maker</span><span class="q">?</span></div>
+      <div class="fld" id="q3"><span class="lab">Timeline</span><span class="q">?</span></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="stg2" style="left:90px">Qualified</div><div class="stg2" style="left:660px">Potential</div>
+    <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><path d="M420 360 H660" stroke="#0E0F12" stroke-width="6" stroke-dasharray="10 12"/></svg>
+    <div class="abs av" id="tok" style="left:210px;top:450px;width:96px;height:96px;font-size:40px;background:#E5483B">P</div>
+    <div class="abs" id="emp" style="left:150px;top:570px;font:800 26px Inter;color:#E5483B;letter-spacing:.08em">NO BUDGET · NO DECISION MAKER</div>
+    <div class="card soft" id="fc" style="left:190px;top:760px;width:700px;height:330px;padding:40px 46px">
+      <div class="lbl" style="font-size:24px">Pipeline forecast · illustrative</div>
+      <div id="fcv" style="font:900 140px/1.1 Inter;letter-spacing:-.04em;margin-top:10px">₹48 L</div>
+      <svg class="abs" style="left:40px;top:150px;overflow:visible" width="620" height="120"><path id="strk" d="M10 80 C 200 40 420 60 610 20" fill="none" stroke="#E5483B" stroke-width="14" stroke-linecap="round"/></svg>
+    </div>
+    <div class="abs pill o soft" id="wrong" style="left:0;top:1130px;font-size:38px;border-color:#E5483B;color:#E5483B;border-width:3px">Forecast goes wrong</div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="abs" style="left:90px;top:250px;width:900px;display:flex;align-items:center;justify-content:space-between">
+      <div class="stg2" style="position:relative;top:0;width:300px">Qualified</div>
+      <svg id="lock" width="120" height="140" viewBox="0 0 120 140"><rect x="15" y="62" width="90" height="72" rx="16" fill="#0E0F12"/><path id="shk" d="M34 64 V42 a26 26 0 0 1 52 0 V64" fill="none" stroke="#0E0F12" stroke-width="14"/><circle cx="60" cy="98" r="10" fill="#fff"/></svg>
+      <div class="stg2" id="sv" style="position:relative;top:0;width:300px">Site visit</div></div>
+    <div class="card soft" id="frm" style="left:140px;top:450px;width:800px;height:560px;padding:40px 46px">
+      <div style="font:900 42px Inter">Before moving to Site visit</div>
+      <div class="fld" id="g1"><span class="lab">Budget <b>*</b></span><span class="val">₹6 Lakh</span></div>
+      <div class="fld" id="g2"><span class="lab">Requirement <b>*</b></span><span class="val">2BHK full interiors</span></div>
+      <div class="fld" id="g3"><span class="lab">Site visit date <b>*</b></span><span class="val">Sat, 11:00 AM</span></div>
+    </div>
+    <div class="abs pill f soft" id="askP" style="left:0;top:1060px;font-size:32px">Ask for key details before a lead moves forward</div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="card soft" id="ap" style="left:140px;top:330px;width:800px;height:620px;padding:46px 46px">
+      <div class="lbl" style="font-size:24px">Approval request</div>
+      <div style="font:900 50px Inter;margin-top:12px">Potential → Won</div>
+      <div style="font:600 30px Inter;color:#6B7280;margin-top:8px">Priya · Interiors · by Rahul</div>
+      <div style="margin-top:40px;font:800 32px Inter;color:#6B7280">Revenue entry</div>
+      <div style="font:900 96px/1.1 Inter;letter-spacing:-.03em">₹4,50,000</div>
+      <div id="st" style="position:absolute;left:46px;bottom:46px;padding:14px 26px;border-radius:999px;font:800 30px Inter;background:#FCEFD9;color:#9A5B00">⏳ Pending supervisor approval</div>
+    </div>
+    <div class="abs" id="mgr" style="left:420px;top:1000px;display:flex;align-items:center;gap:22px"><div class="av" style="width:110px;height:110px;font-size:46px;background:#0E0F12">M</div>
+      <div id="apb" style="padding:22px 40px;border-radius:999px;background:#007232;color:#fff;font:900 38px Inter">✓ Approve</div></div>
+    <div class="abs note" style="top:1180px">Concept illustration · sample names and numbers</div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="panel soft" id="hp" style="height:960px">
+      <div class="ph"><div class="av" style="width:80px;height:80px;font-size:34px;background:#E8F3EC;color:#007232">P</div><div><div style="font:900 42px Inter">Lead history</div><div style="font:600 26px Inter;color:#6B7280">Priya · Interiors enquiry</div></div></div>
+      <div class="hhd"><span id="h0">WHO</span><span id="h1">WHEN</span><span id="h2">WHAT</span></div>
+      <div id="hrows"></div>
+    </div>
+    <div class="abs note" style="top:1230px">Concept illustration · sample names</div>
+  </div>
+
+  <div class="scene" id="s6">
+    <div class="abs" id="k1" style="left:0;width:1080px;top:600px;text-align:center;font:800 80px/1.2 Anek">നിങ്ങളുടെ pipeline</div>
+    <div class="abs" id="k2" style="left:0;width:1080px;top:740px;text-align:center;font:800 84px/1.2 Anek;color:#007232;white-space:nowrap">കൂടുതൽ<br>വിശ്വസിക്കാവുന്നതാകും.</div>
+    <svg class="abs" style="left:190px;top:960px;overflow:visible" width="700" height="40"><path id="kU" d="M8 26 C 200 10 500 8 692 22" fill="none" stroke="#4CB424" stroke-width="12" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="scene" id="s9">
+    <div class="abs" id="logoWrap" style="left:0;width:1080px;top:560px;height:240px;overflow:hidden"><img id="logoImg" src="assets/logo.png" style="display:block;width:680px;margin:0 auto"></div>
+    <div class="abs" id="tg1" style="left:0;width:1080px;top:880px;text-align:center;font:800 64px Inter;letter-spacing:-.025em;color:#5B606B">From Sales Targets</div>
+    <div class="abs" id="tg2" style="left:0;width:1080px;top:965px;text-align:center;font:800 64px Inter;letter-spacing:-.025em">to Sales <span id="exe" style="color:#007232;font-family:SerifI;font-weight:400;font-size:1.15em">Execution.</span></div>
+    <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><path id="underP" fill="none" stroke="#4CB424" stroke-width="10" stroke-linecap="round"/></svg>
+    <div class="abs pill f soft" id="dm" style="left:0;top:1180px;font-size:58px;padding:24px 52px">DM “DEMO”</div>
+    <svg class="abs" id="cursor" style="left:0;top:0" width="70" height="90" viewBox="0 0 70 90"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#fff" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="scene" id="cv">
+    <div class="abs" style="left:0;width:1080px;top:280px;text-align:center;font:800 80px/1.25 Anek">Lead "Hot" ആണ്.<br><span style="color:#007232">Budget എത്ര?</span></div>
+    <div class="card" style="left:140px;top:600px;width:800px;height:560px;padding:40px 46px">
+      <div style="font:900 42px Inter">Before moving to Site visit</div>
+      <div class="fld"><span class="lab">Budget <b style="color:#E5483B">*</b></span><span class="q" style="font:900 52px Inter;color:#E5483B">?</span></div>
+      <div class="fld"><span class="lab">Requirement <b style="color:#E5483B">*</b></span><span class="q" style="font:900 52px Inter;color:#E5483B">?</span></div>
+      <div class="fld"><span class="lab">Site visit date <b style="color:#E5483B">*</b></span><span class="q" style="font:900 52px Inter;color:#E5483B">?</span></div>
+    </div>
+    <div class="abs pill f" style="left:50%;transform:translateX(-50%);top:1250px;font-size:40px">Stage rules + approvals</div>
+    <div class="card" style="left:330px;top:1450px;width:420px;height:140px;border-radius:70px;display:grid;place-items:center"><img src="assets/logo.png" style="width:310px;display:block"></div>
+  </div>
+
+  <div id="cap"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eo = (k) => 1 - Math.pow(1 - k, 3), e5 = (k) => 1 - Math.pow(1 - k, 5), eio = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eioq = (k) => k < .5 ? 16 * k ** 5 : 1 - Math.pow(-2 * k + 2, 5) / 2;
+const spring = (k, z = .5, f = 2) => k <= 0 ? 0 : k >= 3 ? 1 : 1 - Math.exp(-6 * z * k) * Math.cos(f * Math.PI * k);
+const sp = (t, at, dur = .65) => spring(Math.max(0, t - at) / dur);
+function sty(el, o) { if (typeof el === 'string') el = $(el); for (const k in o) el.style[k] = o[k]; }
+let TL, B, CAPS;
+function scene(id, t, a, b, din = .42, dout = .38) {
+  const el = $(id);
+  if (t < a - .02 || t > b + .02) { el.style.display = 'none'; return 0; }
+  const i = eioq(seg(t, a - .02, a + din)), o = eioq(seg(t, b - dout, b + .02));
+  const x = (1 - i) * 900 - o * 900, v = Math.min(i, 1 - o), sm = Math.abs((1 - i) * i * 4 + o * (1 - o) * 4);
+  el.style.display = 'block'; el.style.opacity = clamp(v * 1.6);
+  el.style.transform = `translateX(${x}px) scaleX(${1 + sm * .12})`; el.style.filter = sm > .02 ? `blur(${sm * 12}px)` : 'none';
+  return 1;
+}
+const brackets = () => [['left', 'top'], ['right', 'top'], ['left', 'bottom'], ['right', 'bottom']].map(([a, b]) =>
+  `<div class="bracket" style="${a}:0;${b}:0;border-${a}-width:9px;border-${b}-width:9px;border-${b}-${a}-radius:26px"></div>`).join('');
+function setVF(id, x, y, w, h) { const el = $(id); sty(el, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); if (!el.innerHTML) el.innerHTML = brackets(); }
+const draw = (p, k, len) => { p.style.strokeDasharray = len; p.style.strokeDashoffset = len * (1 - clamp(k)); };
+const pop = (el, k, from = .5) => sty(el, { opacity: clamp(k * 1.5), transform: `scale(${lerp(from, 1, k)})` });
+const center = (id, top) => { const el = $(id); el.style.top = top + 'px'; el.style.left = (540 - el.offsetWidth / 2) + 'px'; };
+const typed = (el, text, t, a, cps = 26) => { const n = clamp((t - a) * cps / Math.max(1, text.length)) * text.length; el.textContent = text.slice(0, Math.floor(n)); };
+const bg = $('bgc').getContext('2d');
+function drawBG(t) {
+  bg.fillStyle = '#FAFAF7'; bg.fillRect(0, 0, 540, 960);
+  const rings = [[70, 60, 210, .0], [520, 880, 250, 1.4], [480, 120, 150, 2.6], [40, 820, 170, 3.3]];
+  bg.save(); bg.filter = 'blur(10px)';
+  rings.forEach(([x, y, r, ph], i) => { const a = t * .25 + ph; bg.strokeStyle = `rgba(0,114,50,${.08 + .03 * Math.sin(t + i)})`; bg.lineWidth = 34;
+    bg.beginPath(); bg.arc(x + 14 * Math.sin(t * .3 + i), y + 10 * Math.cos(t * .27 + i), r, a, a + Math.PI * 1.15); bg.stroke(); });
+  bg.restore();
+}
+let capIdx = -1;
+function buildCap(i) {
+  const box = $('cap'); box.innerHTML = ''; const c = CAPS[i]; if (!c) return;
+  const line = document.createElement('div'); line.className = 'line';
+  c.words = c.t.split(/\s+/).map((w) => { const s = document.createElement('span'); const hi = w.startsWith('*'); const txt = w.replace('*', ''), lat = /^[A-Za-z“]/.test(txt) && !/-/.test(txt); s.className = 'w' + (hi ? ' hi' : '') + (lat ? ' lat' : ''); s.textContent = txt; line.appendChild(s); return s; });
+  box.appendChild(line);
+}
+function drawCap(t) {
+  const hide = t >= B.logo - .05 && t < B.cta - .05;
+  const i = hide ? -1 : CAPS.findIndex((c) => t >= c.s - .04 && t < c.e); if (i !== capIdx) { capIdx = i; buildCap(i); }
+  if (i < 0) return; const c = CAPS[i], n = c.words.length, span = Math.min(c.e - c.s, .2 + n * .17), out = 1 - seg(t, c.e - .1, c.e);
+  const plate = t >= B.seeakk && t < B.trust, ln = $('cap').firstChild;
+  if (ln) { ln.style.background = plate ? 'rgba(250,250,247,.95)' : 'transparent'; ln.style.boxShadow = plate ? '0 18px 44px rgba(0,0,0,.12)' : 'none'; }
+  c.words.forEach((w, j) => { const at = c.s + j / Math.max(1, n) * span * .7, k = sp(t, at, .5), b = 1 - eo(seg(t, at, at + .25));
+    w.style.opacity = clamp(k * 1.5) * out; w.style.transform = `translateY(${(1 - k) * 26}px)`; w.style.filter = b > .01 ? `blur(${b * 12}px)` : 'none'; });
+}
+
+
+
+const HROWS = [['Rahul', '10:02', 'Moved to Site visit'], ['Rahul', '10:03', 'Budget added: ₹6 Lakh'], ['Manager', '11:30', 'Approved revenue ₹4,50,000'], ['Rahul', '11:42', 'Marked as Won']];
+function buildStatic() {
+  $('hrows').innerHTML = HROWS.map(([w, t, a], i) => `<div class="hrow soft" id="hr${i}" style="top:${230 + i * 130}px"><span style="font-weight:900">${w}</span><span style="color:#007232;font-weight:800">${t}</span><span>${a}</span></div>`).join('');
+}
+function render(t) {
+  drawBG(t);
+  if (scene('s1', t, -1, B.noone, .1, .38)) {
+    const c = sp(t, 0, .7); sty('lc', { opacity: clamp(c * 1.5), transform: `translateY(${(1 - c) * 120}px) scale(${lerp(.8, 1, c)})` });
+    const h = e5(seg(t, .3, 1.0)); sty('hot', { transform: `scale(${lerp(2.2, 1, h)}) rotate(${(1 - h) * -12}deg)`, opacity: clamp(h * 3) });
+    [['q1', B.budgetq], ['q2', B.decq], ['q3', B.decq + .5]].forEach(([id, at]) => { const k = sp(t, at, .5), el = $(id);
+      el.style.opacity = clamp(.25 + k); el.style.borderColor = t > at ? '#E5483B' : '#C9CBC2'; el.querySelector('.q').style.transform = `scale(${1 + .15 * Math.sin(t * 8) * (t > at ? 1 : 0)})`; });
+  }
+  if (scene('s2', t, B.noone, B.seeakk)) {
+    const mv = eio(seg(t, B.moves - .2, B.moves + .6)); sty('tok', { left: lerp(210, 780, mv) + 'px', transform: `translateY(${-Math.sin(mv * Math.PI) * 80}px)` });
+    sty('emp', { left: lerp(150, 560, mv) + 'px', opacity: seg(t, B.noone + .3, B.noone + .7) });
+    pop($('fc'), sp(t, B.moves + .4, .55), .6);
+    const w = t >= B.wrong; $('fcv').style.color = w ? '#E5483B' : '#0E0F12'; draw($('strk'), eio(seg(t, B.wrong, B.wrong + .4)), 700);
+    sty('fc', { transform: ($('fc').style.transform || '') + (w && t < B.wrong + .4 ? ` translateX(${Math.sin(t * 70) * 8 * (1 - seg(t, B.wrong, B.wrong + .4))}px)` : '') });
+    center('wrong', 1130); pop($('wrong'), sp(t, B.wrong + .2, .5), .4);
+  }
+  if (scene('s3', t, B.seeakk, B.approval)) {
+    pop($('frm'), sp(t, B.seeakk + .1, .6), .8);
+    [['g1', B.f1], ['g2', B.f2], ['g3', B.f3]].forEach(([id, at]) => { const el = $(id), k = sp(t, at, .45), on = t >= at;
+      el.style.borderStyle = on ? 'solid' : 'dashed'; el.style.borderColor = on ? '#007232' : '#C9CBC2'; el.style.background = on ? '#F2F8F4' : '#fff';
+      const v = el.querySelector('.val'); v.style.opacity = clamp(k * 1.5); v.style.transform = `translateX(${(1 - k) * 40}px)`; });
+    const u = eio(seg(t, B.unlock, B.unlock + .4)); $('shk').setAttribute('transform', `translate(0 ${-u * 18}) rotate(${-u * 28} 86 64)`); $('lock').style.filter = u > .5 ? 'drop-shadow(0 0 16px #4CB424)' : 'none';
+    $('lock').querySelector('rect').setAttribute('fill', u > .5 ? '#007232' : '#0E0F12'); $('shk').setAttribute('stroke', u > .5 ? '#007232' : '#0E0F12');
+    $('sv').style.borderColor = u > .5 ? '#007232' : '#0E0F12'; $('sv').style.color = u > .5 ? '#007232' : '#0E0F12';
+    center('askP', 1060); pop($('askP'), sp(t, B.unlock + .3, .5), .4);
+  }
+  if (scene('s4', t, B.approval, B.history)) {
+    pop($('ap'), sp(t, B.approval + .05, .6), .8);
+    const ok = t >= B.approved; sty('st', { background: ok ? '#E8F3EC' : '#FCEFD9', color: ok ? '#007232' : '#9A5B00' }); $('st').textContent = ok ? '✓ Approved by Manager' : '⏳ Pending supervisor approval';
+    pop($('mgr'), sp(t, B.sup, .5), .5); sty('apb', { transform: `scale(${t > B.approved - .12 && t < B.approved + .05 ? .9 : 1})`, opacity: ok ? .45 : 1 });
+  }
+  if (scene('s5', t, B.history, B.trust)) {
+    const p = sp(t, B.history, .7); sty('hp', { transform: `translateY(${(1 - p) * 100}px) scale(${lerp(.88, 1, p)})` });
+    HROWS.forEach((_, i) => { const k = sp(t, B.history + .3 + i * .15, .5); sty('hr' + i, { opacity: clamp(k * 1.5), transform: `translateX(${(1 - k) * 200}px)` }); });
+    [B.who, B.when, B.what].forEach((at, i) => { const on = t >= at && (i === 2 || t < [B.who, B.when, B.what][i + 1] + .6); sty('h' + i, { background: on ? '#0E0F12' : 'transparent', color: on ? '#fff' : '#6B7280' }); });
+  }
+  if (scene('s6', t, B.trust, B.logo)) {
+    const a = sp(t, B.trust + .1, .55), b = sp(t, B.rely - .1, .6);
+    sty('k1', { opacity: clamp(a * 1.5), transform: `translateY(${(1 - a) * 40}px)`, filter: a < .9 ? `blur(${(1 - clamp(a)) * 12}px)` : 'none' });
+    sty('k2', { opacity: clamp(b * 1.5), transform: `scale(${lerp(1.3, 1, e5(seg(t, B.rely - .1, B.rely + .5)))})`, filter: b < .9 ? `blur(${(1 - clamp(b)) * 14}px)` : 'none' });
+    draw($('kU'), eio(seg(t, B.rely + .5, B.rely + 1.0)), 720);
+  }
+  if (scene('s9', t, B.logo, 99, .45, .1)) {
+    const w = e5(seg(t, B.logo + .1, B.logo + .9));
+    sty('logoWrap', { clipPath: `inset(0 ${(1 - clamp(w * 1.3)) * 100}% 0 0)`, transform: `translateY(${(1 - w) * 30 - eio(seg(t, B.tagline_1 - .3, B.tagline_1 + .5)) * 60}px)`, filter: w < .97 ? `blur(${(1 - w) * 10}px)` : 'none' });
+    const a = sp(t, B.tagline_1, .6), b = sp(t, B.tagline_2, .6);
+    sty('tg1', { opacity: clamp(a * 1.4), transform: `translateY(${(1 - a) * 36}px)`, filter: a < .95 ? `blur(${(1 - clamp(a)) * 10}px)` : 'none' });
+    sty('tg2', { opacity: clamp(b * 1.4), transform: `translateY(${(1 - b) * 36}px)`, filter: b < .95 ? `blur(${(1 - clamp(b)) * 10}px)` : 'none' });
+    const e = $('exe').getBoundingClientRect(), fr = $('frame').getBoundingClientRect(), sx = 1080 / fr.width;
+    const ux = (e.left - fr.left) * sx, uw = e.width * sx, uy = (e.bottom - fr.top) * sx - 4;
+    $('underP').setAttribute('d', `M${ux} ${uy} C ${ux + uw * .3} ${uy - 12} ${ux + uw * .7} ${uy - 14} ${ux + uw} ${uy - 4}`); draw($('underP'), eio(seg(t, B.tagline_2 + .45, B.tagline_2 + .95)), uw + 40);
+    center('dm', 1180); pop($('dm'), sp(t, B.dm - .05, .55), .4);
+    const cu = eio(seg(t, B.dm - .6, B.dm - .1)); sty('cursor', { opacity: seg(t, B.dm - .6, B.dm - .4) * (1 - seg(t, B.dm + .9, B.dm + 1.2)), transform: `translate(${lerp(980, 700, cu)}px, ${lerp(1500, 1250, cu)}px) scale(${t > B.dm - .1 && t < B.dm + .05 ? .85 : 1})` });
+  }
+  drawCap(t);
+}
+async function init() {
+  TL = await (await fetch('timeline.json')).json(); B = TL.beats; CAPS = TL.captions;
+  buildStatic();
+  await document.fonts.load('800 66px Anek', 'മലയാളം Lead'); await document.fonts.load('400 66px SerifI', 'Lead'); await document.fonts.load('900 100px Inter'); await document.fonts.ready;
+  await new Promise((r) => { const i = $('logoImg'); if (i.complete) r(); else { i.onload = r; i.onerror = r; } });
+  window.READY = true;
+  if (!/capture/.test(location.search)) { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % TL.duration); requestAnimationFrame(loop); }; loop(); }
+}
+window.renderAt = (t) => render(t);
+window.renderCover = () => { drawBG(2); document.querySelectorAll('.scene').forEach((e) => (e.style.display = 'none')); $('cap').innerHTML = '';
+  sty($('cv'), { display: 'block', opacity: 1, transform: 'none', filter: 'none' }); };
+init();
+</script>
+</body>
+</html>
