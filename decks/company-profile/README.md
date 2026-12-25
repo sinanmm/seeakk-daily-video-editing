@@ -11,10 +11,10 @@ from the Lead Performance Dynamics deck. Rebuild: `cd source && node topdf.cjs p
 6. Automation: "Your sales workflow on autopilot. Run it from anywhere." (a day while the owner is away, illustrative)
 7. "A sales head on duty, 24 × 7": 8 daily sales-head duties and how SEEAKK handles each, plus the AI assistant report
 8. Spotlight: WhatsApp API + Loss of Business / Black Box Analysis (illustrative)
-9. Why SEEAKK (5 differentiators) + "Book a 20-minute demo": WhatsApp/call +91 86063 00137, Instagram @seeakk.lpe,
+9. Why SEEAKK (5 differentiators) + "Book a 20-minute demo": WhatsApp/call +91 62381 01415, Instagram @seeakk.lpe,
    seeakk.com, QR code to WhatsApp with a pre-filled demo request (decoded and checked from the PDF)
 
-Contact details come from seeakk.com (its only published channels). Every page footer repeats the WhatsApp number and site.
+Phone number +91 62381 01415 supplied by the SEEAKK team; Instagram and website as published on seeakk.com. Every page footer repeats the WhatsApp number and site.
 The "sales head" page frames SEEAKK as doing the routine checking so managers can coach; it does not claim to replace them.
 
 Claims follow the product knowledge file wording, plus the automation, AI assistant and WhatsApp features as described
