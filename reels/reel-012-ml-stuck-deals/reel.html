@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>SEEAKK Reel 012 ML · Deals stuck in a stage</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.otf); font-weight: 600; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Bold.otf); font-weight: 700; }
+@font-face { font-family: Inter; src: url(fonts/Inter-ExtraBold.otf); font-weight: 800; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Black.otf); font-weight: 900; }
+@font-face { font-family: SerifI; src: url(fonts/LiberationSerif-Italic.ttf); }
+@font-face { font-family: Anek; src: url(fonts/anek-600-malayalam.woff2) format('woff2'); font-weight: 600; unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832; }
+@font-face { font-family: Anek; src: url(fonts/anek-600-latin.woff2) format('woff2'); font-weight: 600; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Anek; src: url(fonts/anek-800-malayalam.woff2) format('woff2'); font-weight: 800; unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832; }
+@font-face { font-family: Anek; src: url(fonts/anek-800-latin.woff2) format('woff2'); font-weight: 800; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root { --o: #007232; --o2: #4CB424; --ink: #0E0F12; --g: #6B7280; --bg: #FAFAF7; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: Inter, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#frame { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+#bgc { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.scene { position: absolute; inset: 0; opacity: 0; display: none; will-change: transform, opacity, filter; }
+.abs { position: absolute; }
+.soft { outline: 1px solid transparent; backface-visibility: hidden; }
+.bracket { position: absolute; width: 86px; height: 86px; border: 0 solid var(--o); }
+.pill { display: inline-flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px; font: 800 38px Inter; white-space: nowrap; }
+.pill.f { background: var(--o); color: #fff; box-shadow: 0 14px 34px rgba(0,114,50,.28); }
+.pill.o { background: #fff; color: var(--ink); border: 4px solid var(--ink); }
+.card { position: absolute; background: #fff; border-radius: 44px; box-shadow: 0 50px 100px rgba(14,15,18,.14), 0 12px 30px rgba(14,15,18,.08); }
+.lbl { font: 700 26px Inter; letter-spacing: .22em; color: var(--g); text-transform: uppercase; }
+.note { left: 0; width: 1080px; text-align: center; font: 600 24px Inter; color: #9A9EA6; letter-spacing: .04em; }
+.av { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 800 40px Inter; color: #fff; flex-shrink: 0; }
+.row { display: flex; align-items: center; gap: 26px; }
+.hex { position: absolute; width: 170px; height: 188px; }
+.node { position: absolute; left: 300px; width: 680px; height: 150px; padding: 26px 34px; border-radius: 34px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); }
+.node .t { font: 900 44px Inter; letter-spacing: -.02em; } .node .s { font: 600 28px Inter; color: var(--g); margin-top: 8px; }
+.col { position: absolute; top: 300px; width: 440px; height: 330px; border-radius: 36px; border: 4px dashed #D3D5CC; }
+.col .h { position: absolute; left: 26px; top: 22px; display: flex; align-items: center; gap: 16px; font: 900 40px Inter; }
+.panel { position: absolute; left: 90px; top: 230px; width: 900px; height: 1080px; border-radius: 48px; background: #fff; box-shadow: 0 50px 100px rgba(14,15,18,.14); overflow: hidden; }
+.ph { height: 140px; background: #F1F2EE; display: flex; align-items: center; gap: 22px; padding: 0 38px; }
+.bub { position: absolute; max-width: 700px; padding: 26px 32px; border-radius: 34px; font: 700 36px/1.32 Inter; }
+.bub.u { right: 38px; background: var(--o); color: #fff; border-bottom-right-radius: 10px; }
+.bub.a { left: 38px; background: #F1F2EE; color: var(--ink); border-bottom-left-radius: 10px; }
+.stat { position: absolute; top: 300px; width: 250px; height: 190px; border-radius: 30px; background: #F6F7F3; padding: 24px 26px; }
+.stat b { display: block; font: 900 84px/1 Inter; letter-spacing: -.03em; color: var(--o); } .stat span { font: 700 26px Inter; color: var(--g); }
+.act { position: absolute; left: 40px; width: 820px; height: 92px; display: flex; align-items: center; gap: 22px; font: 700 32px Inter; border-bottom: 3px solid #EEEFEA; }
+.act i { font-style: normal; font: 800 28px Inter; color: var(--o); width: 110px; }
+#cap { position: absolute; left: 60px; right: 60px; top: 1420px; height: 230px; display: flex; align-items: center; justify-content: center; text-align: center; }
+#cap .line { font: 800 66px/1.26 Anek; padding: 18px 36px; border-radius: 30px; letter-spacing: -.01em; color: var(--ink); }
+#cap .w { display: inline-block; margin: 0 .12em; will-change: transform, opacity, filter; }
+#cap .hi { color: var(--o); }
+#cap .lat.hi { font-family: SerifI; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+
+.phone { position: absolute; border-radius: 64px; background: #0E0F12; box-shadow: 0 50px 100px rgba(14,15,18,.25); }
+.phone .scr { position: absolute; inset: 18px; border-radius: 48px; background: #F4F5F1; overflow: hidden; }
+.mb { position: absolute; max-width: 600px; padding: 22px 28px; border-radius: 30px; font: 700 34px/1.3 Inter; }
+.mb.l { left: 34px; background: #F1F2EE; border-bottom-left-radius: 8px; }
+.mb.r { right: 34px; background: #E3F3E8; border-bottom-right-radius: 8px; }
+.mb small { display: block; font: 800 22px Inter; color: #007232; margin-bottom: 4px; letter-spacing: .04em; }
+.mb .tm { display: block; text-align: right; font: 700 20px Inter; color: #8B9098; margin-top: 6px; }
+.tpl { position: absolute; left: 110px; width: 860px; height: 170px; border-radius: 36px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); padding: 28px 34px; }
+.tpl .t { font: 900 44px Inter; } .tpl .s { font: 600 26px Inter; color: #6B7280; margin-top: 8px; width: 560px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sw { position: absolute; right: 34px; top: 52px; width: 140px; height: 72px; border-radius: 36px; background: #DCDDD5; }
+.sw i { position: absolute; top: 8px; left: 8px; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+.ibx { position: absolute; left: 40px; width: 820px; height: 120px; display: flex; align-items: center; gap: 22px; border-bottom: 3px solid #EEEFEA; }
+.ibx .n { font: 900 34px Inter; } .ibx .m { font: 600 26px Inter; color: #6B7280; margin-top: 4px; white-space: nowrap; width: 520px; overflow: hidden; text-overflow: ellipsis; }
+.ibx .st { margin-left: auto; font: 800 22px Inter; color: #007232; background: #E8F3EC; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+
+.stg { position: absolute; top: 470px; width: 210px; height: 120px; border-radius: 30px; background: #fff; border: 4px solid #0E0F12; display: grid; place-items: center; font: 900 34px Inter; }
+.lim { position: absolute; top: 620px; padding: 8px 18px; border-radius: 999px; background: #F1F2EE; font: 800 26px Inter; color: #0E0F12; white-space: nowrap; }
+.opt { display: inline-block; margin: 0 14px 18px 0; padding: 18px 30px; border-radius: 999px; border: 4px solid #DCDDD5; font: 800 34px Inter; background: #fff; }
+.bar { position: absolute; left: 60px; height: 74px; border-radius: 20px; background: #007232; }
+.bl { position: absolute; left: 60px; font: 800 30px Inter; }
+.bv { position: absolute; font: 900 34px Inter; color: #007232; }
+.tab { display: inline-block; padding: 12px 22px; border-radius: 999px; font: 800 26px Inter; color: #6B7280; margin-right: 10px; border: 3px solid transparent; }
+.tab.on { color: #fff; background: #0E0F12; }
+
+.st { position: absolute; left: 140px; width: 800px; height: 150px; border-radius: 36px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); display: flex; align-items: center; padding: 0 40px; gap: 24px; }
+.st .v { font: 900 84px/1 Inter; letter-spacing: -.03em; color: #007232; min-width: 280px; }
+.st .k { font: 800 36px Inter; }
+.rt { position: absolute; left: 560px; padding: 10px 22px; border-radius: 999px; background: #0E0F12; color: #fff; font: 800 26px Inter; white-space: nowrap; }
+.trow { position: absolute; left: 40px; width: 820px; height: 130px; display: flex; align-items: center; gap: 22px; border-bottom: 3px solid #EEEFEA; }
+.trow .n { font: 900 34px Inter; width: 150px; } .trow .trk { flex: 1; height: 26px; border-radius: 13px; background: #EEEFEA; overflow: hidden; } .trow .trk i { display: block; height: 100%; border-radius: 13px; }
+.trow .tag { font: 800 22px Inter; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+
+.fld { display: flex; align-items: center; justify-content: space-between; height: 108px; border-radius: 26px; border: 4px dashed #C9CBC2; padding: 0 30px; margin-top: 22px; font: 800 36px Inter; }
+.fld .q { font: 900 52px Inter; color: #E5483B; }
+.fld .lab { color: #0E0F12; } .fld .lab b { color: #E5483B; }
+.fld .val { color: #007232; font: 900 36px Inter; opacity: 0; }
+.stg2 { position: absolute; top: 300px; width: 330px; height: 120px; border-radius: 30px; background: #fff; border: 4px solid #0E0F12; display: grid; place-items: center; font: 900 36px Inter; }
+.hrow { position: absolute; left: 40px; width: 820px; height: 120px; display: grid; grid-template-columns: 150px 170px 1fr; align-items: center; border-bottom: 3px solid #EEEFEA; font: 700 30px Inter; }
+.hhd { position: absolute; left: 40px; top: 170px; width: 820px; display: grid; grid-template-columns: 150px 170px 1fr; font: 800 26px Inter; letter-spacing: .12em; color: #6B7280; }
+.hhd span { padding: 8px 12px; border-radius: 999px; justify-self: start; }
+
+.pr { position: absolute; left: 110px; width: 860px; height: 150px; border-radius: 36px; background: #fff; box-shadow: 0 24px 50px rgba(14,15,18,.10); display: flex; align-items: center; padding: 0 36px; gap: 28px; }
+.pr .v { font: 900 78px/1 Inter; width: 120px; text-align: center; letter-spacing: -.03em; }
+.pr .k { font: 800 40px Inter; flex: 1; white-space: nowrap; }
+.pr .tg { font: 800 27px Inter; padding: 12px 22px; border-radius: 999px; background: #F1F2EE; color: #6B7280; white-space: nowrap; }
+.dr { position: absolute; left: 34px; width: 832px; height: 150px; border-radius: 30px; display: flex; align-items: center; gap: 22px; padding: 0 24px; background: #fff; border: 3px solid #EEEFEA; }
+.dr .ic { width: 78px; height: 78px; border-radius: 22px; background: #E8F3EC; display: grid; place-items: center; font: 900 32px Inter; color: #007232; flex-shrink: 0; }
+.dr .tx { min-width: 0; } .dr .tx b { display: block; font: 800 35px Inter; white-space: nowrap; } .dr .tx span { font: 600 27px Inter; color: #6B7280; white-space: nowrap; }
+.dr .ds { margin-left: auto; font: 800 27px Inter; padding: 12px 20px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+
+.kh { position: absolute; top: 300px; width: 220px; height: 64px; border-radius: 999px; background: #fff; border: 4px solid #0E0F12; display: grid; place-items: center; font: 900 28px Inter; }
+.kc { position: absolute; width: 220px; height: 52px; border-radius: 16px; background: #fff; box-shadow: 0 8px 18px rgba(14,15,18,.08); display: flex; align-items: center; gap: 12px; padding: 0 14px; border: 3px solid transparent; }
+.kc i { width: 26px; height: 26px; border-radius: 50%; background: #C9CBC2; flex-shrink: 0; } .kc b { height: 10px; border-radius: 5px; background: #E2E4DD; flex: 1; }
+.dsr { position: absolute; left: 40px; width: 820px; height: 132px; display: flex; align-items: center; gap: 24px; border-bottom: 3px solid #EEEFEA; }
+.dsr .nm { width: 210px; } .dsr .nm b { display: block; font: 800 34px Inter; } .dsr .nm span { font: 600 24px Inter; color: #6B7280; }
+.dsr .trk { flex: 1; height: 28px; border-radius: 14px; background: #EEEFEA; overflow: hidden; } .dsr .trk i { display: block; height: 100%; width: 0; border-radius: 14px; }
+.dsr .dy { width: 130px; text-align: right; font: 900 34px Inter; }
+.cb { position: absolute; bottom: 210px; width: 140px; border-radius: 22px 22px 8px 8px; }
+.cbl { position: absolute; bottom: 150px; width: 180px; text-align: center; font: 800 26px Inter; color: #5F6670; }
+.cbv { position: absolute; width: 180px; text-align: center; font: 900 40px Inter; }
+.brk { position: absolute; width: 46px; height: 46px; border-color: #007232; border-style: solid; border-width: 0; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <canvas id="bgc" width="540" height="960"></canvas>
+
+  <div class="scene" id="s1">
+    <div class="abs pill f soft" id="cnt" style="left:0;top:170px;font-size:54px;padding:18px 44px"><span id="cntN">0</span>&nbsp;deals</div>
+    <div class="kh" style="left:70px">New</div><div class="kh" style="left:310px">Qualified</div><div class="kh" style="left:550px">Potential</div><div class="kh" style="left:790px">Site visit</div>
+    <div id="kcards"></div>
+    <div class="abs note" id="n1" style="top:1150px">Illustrative pipeline</div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="card soft" id="pc" style="left:140px;top:300px;width:800px;height:480px;padding:42px 46px">
+      <div class="row" style="justify-content:space-between"><div class="row" style="gap:20px"><div class="av" style="width:84px;height:84px;font-size:36px;background:#0E0F12">P</div><div><div style="font:900 46px Inter">Priya</div><div style="font:600 28px Inter;color:#6B7280">Interiors enquiry</div></div></div>
+        <div class="pill o" style="font-size:30px;padding:12px 24px;border-width:3px">Potential</div></div>
+      <div style="margin-top:34px;font:900 150px/1 Inter;letter-spacing:-.04em">Day <span id="dayN">1</span></div>
+      <div style="font:700 32px Inter;color:#6B7280;margin-top:10px">in the same stage</div>
+      <svg class="abs" id="web" style="right:30px;bottom:24px" width="150" height="150" viewBox="0 0 150 150"><g fill="none" stroke="#B9BDB4" stroke-width="2.5"><path d="M150 0 L20 130 M150 0 L60 150 M150 0 L0 80 M150 0 L150 150 M150 0 L0 0"/><path d="M120 0 Q128 22 150 30 M88 0 Q104 46 150 60 M55 0 Q80 70 150 92 M24 0 Q52 96 150 124"/></g></svg>
+    </div>
+    <div class="abs pill" id="noP" style="left:0;top:820px;background:#E5483B;color:#fff;font-size:38px">No one noticed</div>
+    <div class="card soft" id="fc" style="left:140px;top:950px;width:800px;height:260px;padding:34px 46px">
+      <div class="lbl" style="font-size:22px">Month-end forecast · illustrative</div>
+      <div style="margin-top:26px;height:44px;border-radius:22px;background:#EEEFEA;overflow:hidden"><i id="fbar" style="display:block;height:100%;width:90%;border-radius:22px;background:#4CB424"></i></div>
+      <div id="fwr" style="margin-top:22px;font:900 40px Inter;color:#E5483B;opacity:0">✕ Forecast wrong</div>
+    </div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="panel soft" id="dp" style="height:1060px">
+      <div class="ph"><div class="ic2" style="width:80px;height:80px;border-radius:24px;background:#E8F3EC;display:grid;place-items:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#007232" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><div style="font:900 42px Inter">Days in stage</div><div style="font:600 26px Inter;color:#6B7280">Every lead, every stage</div></div></div>
+      <div id="dsrows"></div>
+    </div>
+    <div class="abs note" style="top:1315px">Concept illustration · sample names and numbers</div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="card soft" id="sc" style="left:140px;top:250px;width:800px;height:300px;padding:38px 46px">
+      <div class="lbl" style="font-size:22px">Stage settings</div>
+      <div class="row" style="justify-content:space-between;margin-top:18px"><div style="font:900 54px Inter">Potential</div><div class="pill o" style="font-size:30px;padding:12px 24px;border-width:3px">Time limit</div></div>
+      <div class="row" style="margin-top:26px;gap:22px"><div style="width:64px;height:64px;border-radius:20px;background:#F1F2EE;display:grid;place-items:center;font:900 40px Inter">−</div>
+        <div style="font:900 60px Inter;min-width:300px;text-align:center"><span id="tlN">30</span> days</div><div style="width:64px;height:64px;border-radius:20px;background:#F1F2EE;display:grid;place-items:center;font:900 40px Inter">+</div></div>
+    </div>
+    <div class="card soft" id="lc" style="left:140px;top:610px;width:800px;height:560px;padding:40px 46px">
+      <div class="row" style="justify-content:space-between"><div class="row" style="gap:20px"><div class="av" style="width:84px;height:84px;font-size:36px;background:#0E0F12">P</div><div><div style="font:900 46px Inter">Priya</div><div style="font:600 28px Inter;color:#6B7280">Owner: Rahul · Potential</div></div></div>
+        <svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#EEEFEA" stroke-width="12"/><circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#4CB424" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314" stroke-dashoffset="314"/><text id="ringT" x="60" y="70" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#0E0F12">0d</text></svg></div>
+      <div id="lobT" style="margin-top:30px;display:inline-block;padding:14px 28px;border-radius:999px;background:#0E0F12;color:#fff;font:900 36px Inter;opacity:0">Loss of Business</div>
+      <div style="margin-top:26px;border:4px dashed #C9CBC2;border-radius:24px;height:96px;display:flex;align-items:center;padding:0 26px;font:800 34px Inter" id="rsn"><span style="color:#6B7280">Reason:&nbsp;</span><span id="rsT"></span></div>
+      <div id="recT" style="margin-top:22px;font:800 30px Inter;color:#007232;opacity:0">✓ Recorded · stage, owner, 15 days, reason</div>
+    </div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="panel soft" id="cp" style="height:1060px">
+      <div class="ph"><div style="width:80px;height:80px;border-radius:24px;background:#E8F3EC;display:grid;place-items:center"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#007232" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <div><div style="font:900 42px Inter">Where deals get stuck</div><div style="font:600 26px Inter;color:#6B7280">Average days in each stage</div></div></div>
+      <div id="bars"></div>
+      <svg class="abs" style="left:0;top:0;overflow:visible" width="900" height="1060"><path id="hc" fill="none" stroke="#E5483B" stroke-width="8" stroke-linecap="round"/></svg>
+      <div class="abs pill" id="attn" style="left:0;top:950px;background:#E5483B;color:#fff;font-size:34px;padding:14px 30px">Potential needs attention</div>
+    </div>
+    <div class="abs note" style="top:1315px">Illustrative numbers</div>
+  </div>
+
+  <div class="scene" id="s6">
+    <div class="abs" id="k1" style="left:0;width:1080px;top:560px;text-align:center;font:800 80px/1.2 Anek">നിങ്ങളുടെ team</div>
+    <div class="abs" id="k2" style="left:0;width:1080px;top:710px;text-align:center;font:800 96px/1.2 Anek;color:#007232;white-space:nowrap"><span id="k2t">ശരിയായ leads-ൽ</span></div>
+    <div class="abs" id="k3" style="left:0;width:1080px;top:870px;text-align:center;font:800 80px/1.2 Anek">ശ്രദ്ധിക്കും.</div>
+    <div class="brk" id="b0" style="border-top-width:9px;border-left-width:9px"></div><div class="brk" id="b1" style="border-top-width:9px;border-right-width:9px"></div>
+    <div class="brk" id="b2" style="border-bottom-width:9px;border-left-width:9px"></div><div class="brk" id="b3" style="border-bottom-width:9px;border-right-width:9px"></div>
+  </div>
+
+  <div class="scene" id="s9">
+    <div class="abs" id="logoWrap" style="left:0;width:1080px;top:560px;height:240px;overflow:hidden"><img id="logoImg" src="assets/logo.png" style="display:block;width:680px;margin:0 auto"></div>
+    <div class="abs" id="tg1" style="left:0;width:1080px;top:880px;text-align:center;font:800 64px Inter;letter-spacing:-.025em;color:#5B606B">From Sales Targets</div>
+    <div class="abs" id="tg2" style="left:0;width:1080px;top:965px;text-align:center;font:800 64px Inter;letter-spacing:-.025em">to Sales <span id="exe" style="color:#007232;font-family:SerifI;font-weight:400;font-size:1.15em">Execution.</span></div>
+    <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><path id="underP" fill="none" stroke="#4CB424" stroke-width="10" stroke-linecap="round"/></svg>
+    <div class="abs pill f soft" id="dm" style="left:0;top:1180px;font-size:58px;padding:24px 52px">DM “DEMO”</div>
+    <svg class="abs" id="cursor" style="left:0;top:0" width="70" height="90" viewBox="0 0 70 90"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#fff" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="scene" id="cv">
+    <div class="abs" style="left:0;width:1080px;top:230px;text-align:center;font:800 84px/1.25 Anek">Pipeline-ൽ 40 deals.<br><span style="color:#007232">എത്ര എണ്ണം നീങ്ങുന്നു?</span></div>
+    <div class="card" id="cvk" style="left:110px;top:540px;width:860px;height:620px"></div>
+    <div class="abs pill f" style="left:50%;transform:translateX(-50%);top:1230px;font-size:44px">See where deals get stuck</div>
+    <div class="card" style="left:330px;top:1430px;width:420px;height:140px;border-radius:70px;display:grid;place-items:center"><img src="assets/logo.png" style="width:310px;display:block"></div>
+  </div>
+
+  <div id="cap"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eo = (k) => 1 - Math.pow(1 - k, 3), e5 = (k) => 1 - Math.pow(1 - k, 5), eio = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eioq = (k) => k < .5 ? 16 * k ** 5 : 1 - Math.pow(-2 * k + 2, 5) / 2;
+const spring = (k, z = .5, f = 2) => k <= 0 ? 0 : k >= 3 ? 1 : 1 - Math.exp(-6 * z * k) * Math.cos(f * Math.PI * k);
+const sp = (t, at, dur = .65) => spring(Math.max(0, t - at) / dur);
+function sty(el, o) { if (typeof el === 'string') el = $(el); for (const k in o) el.style[k] = o[k]; }
+let TL, B, CAPS;
+function scene(id, t, a, b, din = .42, dout = .38) {
+  const el = $(id);
+  if (t < a - .02 || t > b + .02) { el.style.display = 'none'; return 0; }
+  const i = eioq(seg(t, a - .02, a + din)), o = eioq(seg(t, b - dout, b + .02));
+  const x = (1 - i) * 900 - o * 900, v = Math.min(i, 1 - o), sm = Math.abs((1 - i) * i * 4 + o * (1 - o) * 4);
+  el.style.display = 'block'; el.style.opacity = clamp(v * 1.6);
+  el.style.transform = `translateX(${x}px) scaleX(${1 + sm * .12})`; el.style.filter = sm > .02 ? `blur(${sm * 12}px)` : 'none';
+  return 1;
+}
+const brackets = () => [['left', 'top'], ['right', 'top'], ['left', 'bottom'], ['right', 'bottom']].map(([a, b]) =>
+  `<div class="bracket" style="${a}:0;${b}:0;border-${a}-width:9px;border-${b}-width:9px;border-${b}-${a}-radius:26px"></div>`).join('');
+function setVF(id, x, y, w, h) { const el = $(id); sty(el, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); if (!el.innerHTML) el.innerHTML = brackets(); }
+const draw = (p, k, len) => { p.style.strokeDasharray = len; p.style.strokeDashoffset = len * (1 - clamp(k)); };
+const pop = (el, k, from = .5) => sty(el, { opacity: clamp(k * 1.5), transform: `scale(${lerp(from, 1, k)})` });
+const center = (id, top) => { const el = $(id); el.style.top = top + 'px'; el.style.left = (540 - el.offsetWidth / 2) + 'px'; };
+const typed = (el, text, t, a, cps = 26) => { const n = clamp((t - a) * cps / Math.max(1, text.length)) * text.length; el.textContent = text.slice(0, Math.floor(n)); };
+const bg = $('bgc').getContext('2d');
+function drawBG(t) {
+  bg.fillStyle = '#FAFAF7'; bg.fillRect(0, 0, 540, 960);
+  const rings = [[70, 60, 210, .0], [520, 880, 250, 1.4], [480, 120, 150, 2.6], [40, 820, 170, 3.3]];
+  bg.save(); bg.filter = 'blur(10px)';
+  rings.forEach(([x, y, r, ph], i) => { const a = t * .25 + ph; bg.strokeStyle = `rgba(0,114,50,${.08 + .03 * Math.sin(t + i)})`; bg.lineWidth = 34;
+    bg.beginPath(); bg.arc(x + 14 * Math.sin(t * .3 + i), y + 10 * Math.cos(t * .27 + i), r, a, a + Math.PI * 1.15); bg.stroke(); });
+  bg.restore();
+}
+let capIdx = -1;
+function buildCap(i) {
+  const box = $('cap'); box.innerHTML = ''; const c = CAPS[i]; if (!c) return;
+  const line = document.createElement('div'); line.className = 'line';
+  c.words = c.t.split(/\s+/).map((w) => { const s = document.createElement('span'); const hi = w.startsWith('*'); const txt = w.replace('*', ''), lat = /^[A-Za-z“]/.test(txt) && !/-/.test(txt); s.className = 'w' + (hi ? ' hi' : '') + (lat ? ' lat' : ''); s.textContent = txt; line.appendChild(s); return s; });
+  box.appendChild(line);
+}
+function drawCap(t) {
+  const hide = t >= B.logo - .05 && t < B.cta - .05;
+  const i = hide ? -1 : CAPS.findIndex((c) => t >= c.s - .04 && t < c.e); if (i !== capIdx) { capIdx = i; buildCap(i); }
+  if (i < 0) return; const c = CAPS[i], n = c.words.length, span = Math.min(c.e - c.s, .2 + n * .17), out = 1 - seg(t, c.e - .1, c.e);
+  const plate = t >= B.seeakk && t < B.focus, ln = $('cap').firstChild;
+  if (ln) { ln.style.background = plate ? 'rgba(250,250,247,.95)' : 'transparent'; ln.style.boxShadow = plate ? '0 18px 44px rgba(0,0,0,.12)' : 'none'; }
+  c.words.forEach((w, j) => { const at = c.s + j / Math.max(1, n) * span * .7, k = sp(t, at, .5), b = 1 - eo(seg(t, at, at + .25));
+    w.style.opacity = clamp(k * 1.5) * out; w.style.transform = `translateY(${(1 - k) * 26}px)`; w.style.filter = b > .01 ? `blur(${b * 12}px)` : 'none'; });
+}
+
+
+
+
+
+const COLS = [12, 11, 10, 7], MOVING = new Set([2, 15, 24, 33, 38]);
+const DSR = [['Arun', 'New', 1], ['Meera', 'Qualified', 4], ['Sameer', 'Qualified', 9], ['Rahul', 'Site visit', 6], ['Priya', 'Potential', 21]];
+const BARS = [['New', 2], ['Qualified', 5], ['Potential', 18], ['Site visit', 6]];
+const dcol = (d) => d >= 14 ? '#E5483B' : d >= 7 ? '#E08A00' : '#4CB424';
+function buildStatic() {
+  let k = 0, h = '';
+  COLS.forEach((n, c) => { for (let r = 0; r < n; r++, k++) h += `<div class="kc" id="kc${k}" style="left:${70 + c * 240}px;top:${388 + r * 62}px"><i></i><b></b></div>`; });
+  $('kcards').innerHTML = h;
+  $('dsrows').innerHTML = DSR.map(([n, s, d], i) => `<div class="dsr soft" id="ds${i}" style="top:${172 + i * 150}px"><div class="nm"><b>${n}</b><span>${s}</span></div><div class="trk"><i id="dt${i}" style="background:${dcol(d)}"></i></div><div class="dy" id="dy${i}" style="color:${dcol(d)}">0 d</div></div>`).join('');
+  $('bars').innerHTML = BARS.map(([l, v], i) => `<div class="cbv" id="bv${i}" style="left:${60 + i * 200}px">0</div><div class="cb" id="bb${i}" style="left:${80 + i * 200}px;height:0;background:${i === 2 ? '#E5483B' : '#79B657'}"></div><div class="cbl" style="left:${60 + i * 200}px">${l}</div>`).join('');
+  let cv = '', ck = 0;
+  COLS.forEach((n, c) => { cv += `<div style="position:absolute;left:${30 + c * 205}px;top:30px;width:185px;height:52px;border-radius:999px;border:3px solid #0E0F12;display:grid;place-items:center;font:900 22px Inter">${['New', 'Qualified', 'Potential', 'Site visit'][c]}</div>`;
+    for (let r = 0; r < Math.min(n, 9); r++, ck++) cv += `<div style="position:absolute;left:${30 + c * 205}px;top:${100 + r * 56}px;width:185px;height:44px;border-radius:14px;background:${[1, 13, 22].includes(ck) ? '#E8F3EC' : '#F1F2EE'};border:3px solid ${[1, 13, 22].includes(ck) ? '#4CB424' : 'transparent'}"></div>`; });
+  $('cvk').innerHTML = cv;
+}
+function render(t) {
+  drawBG(t);
+  if (scene('s1', t, -1, B.weeks, .1, .38)) {
+    let vis = 0;
+    for (let k = 0; k < 40; k++) { const at = .1 + k * .028, kk = sp(t, at, .4); if (t >= at) vis++;
+      const mv = MOVING.has(k), gray = t >= B.moving && !mv, glow = t >= B.move2 && mv;
+      sty('kc' + k, { opacity: clamp(kk * 1.6) * (gray ? lerp(1, .38, seg(t, B.moving, B.moving + .4)) : 1), transform: `translateY(${(1 - kk) * 40}px) scale(${glow ? 1 + .05 * Math.sin(t * 9) : 1})`,
+        borderColor: glow ? '#4CB424' : 'transparent', background: glow ? '#E8F3EC' : '#fff' }); }
+    const c40 = t >= B.forty - .05; $('cntN').textContent = c40 ? 40 : Math.min(vis, 39);
+    center('cnt', 170); sty('cnt', { opacity: clamp(sp(t, .05, .4) * 1.5), transform: `scale(${t >= B.forty - .05 && t < B.forty + .25 ? 1.12 : 1})` });
+    if (t >= B.move2) { $('cnt').innerHTML = '<span id="cntN">5</span>&nbsp;moving'; } else if (!$('cntN')) { $('cnt').innerHTML = '<span id="cntN">40</span>&nbsp;deals'; }
+    sty('n1', { opacity: seg(t, B.forty, B.forty + .4) });
+  }
+  if (scene('s2', t, B.weeks, B.seeakk)) {
+    pop($('pc'), sp(t, B.weeks + .05, .6), .8);
+    $('dayN').textContent = Math.max(1, Math.round(21 * eio(seg(t, B.weeks + .3, B.weeksw + 1.1))));
+    sty('web', { opacity: seg(t, B.weeksw, B.weeksw + .8) });
+    center('noP', 820); const n = e5(seg(t, B.noone, B.noone + .5)); sty('noP', { opacity: clamp(n * 3), transform: `scale(${lerp(1.8, 1, n)}) rotate(${lerp(-10, -3, n)}deg)` });
+    pop($('fc'), sp(t, B.monthend, .55), .7);
+    const w = eio(seg(t, B.wrong, B.wrong + .5)); sty('fbar', { width: lerp(90, 42, w) + '%', background: w > .3 ? '#E5483B' : '#4CB424' }); sty('fwr', { opacity: w });
+  }
+  if (scene('s3', t, B.seeakk, B.limit)) {
+    const p = sp(t, B.seeakk, .7); sty('dp', { transform: `translateY(${(1 - p) * 100}px) scale(${lerp(.88, 1, p)})` });
+    DSR.forEach(([, , d], i) => { const k = sp(t, B.seeakk + .3 + i * .12, .5); sty('ds' + i, { opacity: clamp(k * 1.5), transform: `translateX(${(1 - k) * 200}px)` });
+      const g = eio(seg(t, B.days + i * .1, B.days + i * .1 + .8)); sty('dt' + i, { width: (d / 21 * 100 * g) + '%' }); $('dy' + i).textContent = Math.round(d * g) + ' d';
+      if (i === 4) sty('ds4', { background: t > B.days + 1 ? `rgba(229,72,59,${.06 + .04 * Math.sin(t * 6)})` : 'transparent' }); });
+  }
+  if (scene('s4', t, B.limit, B.dash)) {
+    pop($('sc'), sp(t, B.limit + .05, .55), .8); pop($('lc'), sp(t, B.limit + .35, .6), .8);
+    $('tlN').textContent = Math.round(lerp(30, 14, eio(seg(t, B.tl, B.tl + .7))));
+    const dd = t < B.cross ? lerp(10, 13, seg(t, B.limit + .4, B.cross)) : lerp(13, 15, seg(t, B.cross, B.cross + .8)), over = dd >= 14;
+    $('ring').style.strokeDashoffset = 314 * (1 - Math.min(dd / 14, 1)); $('ring').setAttribute('stroke', over ? '#E5483B' : '#4CB424'); $('ringT').textContent = Math.floor(dd) + 'd'; $('ringT').setAttribute('fill', over ? '#E5483B' : '#0E0F12');
+    const l = e5(seg(t, B.lob, B.lob + .45)); sty('lobT', { opacity: clamp(l * 3), transform: `scale(${lerp(1.6, 1, l)})` });
+    typed($('rsT'), 'Budget not approved', t, B.reason, 26); sty('rsn', { borderStyle: t >= B.reason ? 'solid' : 'dashed', borderColor: t >= B.reason ? '#0E0F12' : '#C9CBC2' });
+    sty('recT', { opacity: seg(t, B.rec, B.rec + .3), transform: `translateY(${(1 - seg(t, B.rec, B.rec + .3)) * 20}px)` });
+  }
+  if (scene('s5', t, B.dash, B.focus)) {
+    const p = sp(t, B.dash, .7); sty('cp', { transform: `translateY(${(1 - p) * 100}px) scale(${lerp(.88, 1, p)})` });
+    BARS.forEach(([, v], i) => { const g = eio(seg(t, B.dash + .4 + i * .12, B.dash + 1.3 + i * .12)), h = v * 29 * g;
+      sty('bb' + i, { height: h + 'px' }); $('bv' + i).textContent = Math.round(v * g) + ' d'; sty('bv' + i, { bottom: (220 + h) + 'px', color: i === 2 ? '#E5483B' : '#0E0F12' }); });
+    $('hc').setAttribute('d', 'M550 222 C 654 220 668 330 664 560 C 660 780 650 848 550 848 C 450 848 438 780 438 560 C 438 330 452 222 564 218');
+    draw($('hc'), eio(seg(t, B.stuck, B.stuck + .6)), 1500);
+    center('attn', 955); $('attn').style.left = (450 - $('attn').offsetWidth / 2) + 'px'; pop($('attn'), sp(t, B.glance, .5), .5);
+  }
+  if (scene('s6', t, B.focus, B.logo)) {
+    const a = sp(t, B.team - .3, .55), b = sp(t, B.right - .05, .6), c = sp(t, B.right + .8, .55);
+    sty('k1', { opacity: clamp(a * 1.5), transform: `translateY(${(1 - a) * 40}px)`, filter: a < .9 ? `blur(${(1 - clamp(a)) * 12}px)` : 'none' });
+    sty('k2', { opacity: clamp(b * 1.5), transform: `scale(${lerp(1.3, 1, e5(seg(t, B.right - .05, B.right + .5)))})`, filter: b < .9 ? `blur(${(1 - clamp(b)) * 14}px)` : 'none' });
+    sty('k3', { opacity: clamp(c * 1.5), transform: `translateY(${(1 - c) * 40}px)` });
+    const r = $('k2t').getBoundingClientRect(), fr = $('frame').getBoundingClientRect(), sx = 1080 / fr.width;
+    const x0 = (r.left - fr.left) * sx, x1 = (r.right - fr.left) * sx, y0 = (r.top - fr.top) * sx, y1 = (r.bottom - fr.top) * sx, pd = lerp(90, 22, e5(seg(t, B.right + .2, B.right + .8)));
+    [[x0 - pd, y0 - pd], [x1 + pd - 46, y0 - pd], [x0 - pd, y1 + pd - 46], [x1 + pd - 46, y1 + pd - 46]].forEach(([x, y], i) => sty('b' + i, { left: x + 'px', top: y + 'px', opacity: seg(t, B.right + .1, B.right + .4) }));
+  }
+  if (scene('s9', t, B.logo, 99, .45, .1)) {
+    const w = e5(seg(t, B.logo + .1, B.logo + .9));
+    sty('logoWrap', { clipPath: `inset(0 ${(1 - clamp(w * 1.3)) * 100}% 0 0)`, transform: `translateY(${(1 - w) * 30 - eio(seg(t, B.tagline_1 - .3, B.tagline_1 + .5)) * 60}px)`, filter: w < .97 ? `blur(${(1 - w) * 10}px)` : 'none' });
+    const a = sp(t, B.tagline_1, .6), b = sp(t, B.tagline_2, .6);
+    sty('tg1', { opacity: clamp(a * 1.4), transform: `translateY(${(1 - a) * 36}px)`, filter: a < .95 ? `blur(${(1 - clamp(a)) * 10}px)` : 'none' });
+    sty('tg2', { opacity: clamp(b * 1.4), transform: `translateY(${(1 - b) * 36}px)`, filter: b < .95 ? `blur(${(1 - clamp(b)) * 10}px)` : 'none' });
+    const e = $('exe').getBoundingClientRect(), fr = $('frame').getBoundingClientRect(), sx = 1080 / fr.width;
+    const ux = (e.left - fr.left) * sx, uw = e.width * sx, uy = (e.bottom - fr.top) * sx - 4;
+    $('underP').setAttribute('d', `M${ux} ${uy} C ${ux + uw * .3} ${uy - 12} ${ux + uw * .7} ${uy - 14} ${ux + uw} ${uy - 4}`); draw($('underP'), eio(seg(t, B.tagline_2 + .45, B.tagline_2 + .95)), uw + 40);
+    center('dm', 1180); pop($('dm'), sp(t, B.dm - .05, .55), .4);
+    const cu = eio(seg(t, B.dm - .6, B.dm - .1)); sty('cursor', { opacity: seg(t, B.dm - .6, B.dm - .4) * (1 - seg(t, B.dm + .9, B.dm + 1.2)), transform: `translate(${lerp(980, 700, cu)}px, ${lerp(1500, 1250, cu)}px) scale(${t > B.dm - .1 && t < B.dm + .05 ? .85 : 1})` });
+  }
+  drawCap(t);
+}
+async function init() {
+  TL = await (await fetch('timeline.json')).json(); B = TL.beats; CAPS = TL.captions;
+  buildStatic();
+  await document.fonts.load('800 66px Anek', 'മലയാളം Lead'); await document.fonts.load('400 66px SerifI', 'Lead'); await document.fonts.load('900 100px Inter'); await document.fonts.ready;
+  await new Promise((r) => { const i = $('logoImg'); if (i.complete) r(); else { i.onload = r; i.onerror = r; } });
+  window.READY = true;
+  if (!/capture/.test(location.search)) { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % TL.duration); requestAnimationFrame(loop); }; loop(); }
+}
+window.renderAt = (t) => render(t);
+window.renderCover = () => { drawBG(2); document.querySelectorAll('.scene').forEach((e) => (e.style.display = 'none')); $('cap').innerHTML = '';
+  sty($('cv'), { display: 'block', opacity: 1, transform: 'none', filter: 'none' }); };
+init();
+</script>
+</body>
+</html>
