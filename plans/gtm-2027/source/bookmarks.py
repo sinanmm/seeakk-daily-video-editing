@@ -1,7 +1,7 @@
 # Adds bookmarks (the PDF sidebar outline) and document info to the rendered PDFs.  Run after render.cjs.
 import json, os, fitz
 B = json.load(open('bookmarks.json'))
-for key, pdf, title in [('founder', '../SEEAKK-Sales-Plan-2027-for-Founder.pdf', 'SEEAKK sales and marketing plan 2027'),
+for key, pdf, title in [('report', '../SEEAKK-Target-Report-2027.pdf', 'SEEAKK target report 2027'),
                         ('daily', '../SEEAKK-January-Daily-Plan.pdf', 'SEEAKK January daily plan')]:
     d = fitz.open(pdf)
     toc = B[key]

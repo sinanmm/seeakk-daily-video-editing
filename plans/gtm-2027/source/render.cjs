@@ -1,6 +1,6 @@
-// node render.cjs  -> founder.html (16:9 slides) and daily.html (A5 pages) to PDF, reporting any page whose content overflows
+// node render.cjs  -> report.html (A4 target report) and daily.html (A5 pages) to PDF, reporting any page whose content overflows
 const { chromium } = require('playwright'); const path = require('path');
-const jobs = [['founder.html', '../SEEAKK-Sales-Plan-2027-for-Founder.pdf', '.s', { width: '1280px', height: '720px' }],
+const jobs = [['report.html', '../SEEAKK-Target-Report-2027.pdf', '.r', { width: '210mm', height: '297mm' }],
               ['daily.html', '../SEEAKK-January-Daily-Plan.pdf', '.p', { width: '148mm', height: '210mm' }]];
 (async () => { const b = await chromium.launch();
   for (const [src, out, sel, size] of jobs) {

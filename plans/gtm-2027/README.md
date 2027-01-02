@@ -1,15 +1,17 @@
-# SEEAKK sales and marketing plan (January to June 2027)
+# SEEAKK sales plan 2027 (January to June)
 
-Built for one person (the co-founder) doing all sales and content. Goal: **60 paying companies by 30 June 2027**
-(total paying by month end: Jan 2 · Feb 8 · Mar 18 · Apr 30 · May 45 · Jun 60).
+Three files, all built from the same numbers by `source/build.py`:
 
-| File | What it is | Use it for |
-|---|---|---|
-| `SEEAKK-Sales-Plan-2027-for-Founder.pdf` | 10 slides, 16:9 | Presenting the plan to the founder: starting point, the goal worked backwards, month-by-month plan, four ways to win customers, team growth from revenue, January at a glance, the six decisions needed, how progress is tracked |
-| `SEEAKK-January-Daily-Plan.pdf` | 50 pages, A5, one day per page | Daily use: open the tappable calendar, tap today, do the 3–5 boxes, hit the day's numbers, post the day's content. Toolkit at the back: 20-minute demo, 30-day pilot, answers to common questions, posting plan, SEEAKK pipeline set-up, messages M1–M9 (English + Malayalam), weekly review, January scoreboard |
+| File | What it is |
+|---|---|
+| `SEEAKK-Target-Report-2027.pdf` | 4-page A4 target report for the founder: summary, monthly revenue targets, break-even and team growth, January plan and the decisions needed |
+| `SEEAKK-January-Daily-Plan.pdf` | 39-page A5 daily plan: tappable calendar, how the day works, one page per day (actions, trial calls, numbers, post), toolkit (demo, 7-day free trial, answers and price, posting on autopilot) and messages M1–M9 in English and Malayalam |
+| `SEEAKK-January-Tasks-Import.csv` | The same daily actions as 127 tasks (numbers 5–131) in the project management import template; due 6 pm IST on their day, Assignee Email left blank |
 
-January targets: 120 leads · 30 demos · 10 pilots · 2 paying (the build script checks the day pages add up to these).
+Key numbers: ₹400 per user per month after a 7-day free trial; 5 users per company on average (assumption).
+January: 160 leads · 40 demos · 20 free trials · 10 paying companies · ₹20,000 a month.
+Paying companies by month end: Jan 10 · Feb 25 · Mar 45 · Apr 70 · May 100 · Jun 130 (₹2,60,000 a month).
 All numbers are planning targets, not forecasts. Re-plan at each month end with the real conversion rates.
 
 Rebuild: `cd source && python3 build.py && node render.cjs && python3 bookmarks.py`
-(`render.cjs` reports any page whose content overflows; `bookmarks.py` adds the PDF sidebar outline.)
+(the build checks that the day pages add up to the January targets; `render.cjs` reports any page that overflows).
